@@ -1,150 +1,213 @@
 <script setup lang="ts">
 import { useHead, useProjects } from '#imports'
 
-useHead({ title: 'Tiago Martins • Gerente de Operação de TI' })
+useHead({
+	title: 'Gerente de Operação de TI',
+})
 
-const { projects } = useProjects()
-const featuredProjects = computed(() => projects.slice(0, 3))
+const { projects, featuredProjects } = useProjects()
 
-const stackIcons = [
-  'simple-icons:nuxtdotjs',
-  'simple-icons:vuedotjs',
-  'simple-icons:tailwindcss',
-  'simple-icons:typescript',
-  'simple-icons:javascript',
-  'simple-icons:html5',
-  'simple-icons:css3',
-  'simple-icons:nodedotjs',
-  'simple-icons:git',
-  'simple-icons:github',
-  'simple-icons:vite',
-  'mdi:language-java',
-  'simple-icons:php',
-  'simple-icons:wordpress',
-  'simple-icons:joomla',
-  'simple-icons:mysql',
-  'simple-icons:mongodb',
-  'simple-icons:mariadb',
-  'simple-icons:gitlab',
-  'simple-icons:nextcloud',
-  'simple-icons:jira',
-  'simple-icons:realm',
+const pillars = [
+	{
+		title: 'Operações de TI',
+		description: 'Gestão de infraestrutura, alta disponibilidade, performance e continuidade de serviços críticos.',
+		icon: 'heroicons:server-stack-20-solid',
+	},
+	{
+		title: 'Engenharia Frontend',
+		description: 'Interfaces modernas em Nuxt, Vue, TypeScript e Tailwind com foco em acessibilidade e velocidade.',
+		icon: 'heroicons:code-bracket-20-solid',
+	},
+	{
+		title: 'Gestão Ágil & DevOps',
+		description: 'Liderança técnica com Scrum, melhoria contínua de pipelines CI/CD, logging e monitoramento.',
+		icon: 'heroicons:squares-2x2-20-solid',
+	},
+]
+
+const coreStack = [
+	{ name: 'Nuxt', icon: 'simple-icons:nuxtdotjs' },
+	{ name: 'Vue.js', icon: 'simple-icons:vuedotjs' },
+	{ name: 'TypeScript', icon: 'simple-icons:typescript' },
+	{ name: 'Tailwind CSS', icon: 'simple-icons:tailwindcss' },
+	{ name: 'Node.js', icon: 'simple-icons:nodedotjs' },
+	{ name: 'Java', icon: 'mdi:language-java' },
+	{ name: 'PHP', icon: 'simple-icons:php' },
+	{ name: 'MySQL', icon: 'simple-icons:mysql' },
+	{ name: 'MongoDB', icon: 'simple-icons:mongodb' },
+	{ name: 'Git', icon: 'simple-icons:git' },
+]
+
+const socialLinks = [
+	{
+		label: 'LinkedIn',
+		href: 'https://www.linkedin.com/in/tiago-martins-041b48156/',
+		icon: 'simple-icons:linkedin',
+		external: true,
+	},
+	{
+		label: 'GitHub',
+		href: 'https://github.com/tiagomdss',
+		icon: 'simple-icons:github',
+		external: true,
+	},
+	{
+		label: 'Instagram',
+		href: 'https://www.instagram.com/eusoutinhoo',
+		icon: 'simple-icons:instagram',
+		external: true,
+	},
+	{
+		label: 'E-mail',
+		href: 'mailto:tiago.mds@live.com',
+		icon: 'heroicons:envelope-20-solid',
+		external: false,
+	},
 ]
 </script>
 
 <template>
-  <main class="relative z-10 pt-32 pb-20 lg:pt-40 lg:pb-32 flex flex-col min-h-screen">
-    <!-- Circuit board decoration -->
-    <div class="absolute inset-0 circuit-bg opacity-30 pointer-events-none"></div>
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-32 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-        <div class="space-y-8 animate-fade-in-up">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-cyan-500/20 dark:border-cyan-500/30 text-sm font-medium text-slate-600 dark:text-cyan-300 shadow-sm dark:shadow-[0_0_15px_rgba(0,240,255,0.2)] bg-white/50 dark:bg-white/5 transition-all duration-200" style="font-family: 'Rajdhani', sans-serif;">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-neon-green shadow-[0_0_8px_rgba(16,185,129,0.5)] dark:shadow-[0_0_8px_#05d9e8] animate-pulse"></span>
-            Disponível para projetos e consultoria
-          </div>
+	<div class="relative">
+		<!-- Hero -->
+		<section class="max-w-6xl mx-auto px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+				<div class="lg:col-span-7 space-y-7">
+					<h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-ink">
+						Gerente de Operação da Tecnologia da Informação
+					</h1>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white drop-shadow-sm dark:drop-shadow-lg transition-colors duration-200" style="font-family: 'Orbitron', sans-serif;">
-            Gerente de Operação <br/>
-            da Tecnologia <br/>
-            <span class="bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 dark:from-neon-cyan dark:via-neon-purple dark:to-neon-pink bg-clip-text text-transparent drop-shadow-sm dark:drop-shadow-[0_0_15px_rgba(0,240,255,0.5)]">da Informação</span>
-          </h1>
+					<p class="hero-enter-delay-1 text-base sm:text-lg text-ink-secondary max-w-[58ch] leading-relaxed">
+						Sou <strong class="font-semibold text-ink">Tiago Martins</strong>. Uno liderança operacional de TI com engenharia frontend para entregar produtos digitais rápidos, acessíveis e confiáveis.
+					</p>
 
-          <p class="text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed font-light transition-colors duration-200">
-            Crio experiências digitais modernas, acessíveis e performáticas, com foco em resultado e qualidade de código. Transformo designs complexos em interfaces responsivas.
-          </p>
+					<div class="hero-enter-delay-2 flex flex-wrap items-center gap-3 pt-1">
+						<a
+							href="#contato"
+							class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-ink text-canvas text-sm font-medium hover:opacity-90 btn-press"
+						>
+							<span>Iniciar conversa</span>
+							<Icon name="heroicons:arrow-right-20-solid" class="w-4 h-4" />
+						</a>
 
-          <div class="glass-panel rounded-2xl p-6 flex flex-wrap gap-6 items-center justify-start border border-cyan-500/20 dark:border-cyan-500/10 shadow-lg dark:shadow-neon bg-white/60 dark:bg-white/5 transition-colors duration-200">
-            <Icon name="simple-icons:vuedotjs" class="text-3xl text-green-500 hover:scale-110 transition-all duration-300 cursor-pointer drop-shadow-md" title="Vue.js" />
-            <Icon name="simple-icons:javascript" class="text-3xl text-yellow-500 hover:scale-110 transition-all duration-300 cursor-pointer drop-shadow-md" title="JavaScript" />
-            <Icon name="simple-icons:html5" class="text-3xl text-orange-500 hover:scale-110 transition-all duration-300 cursor-pointer drop-shadow-md" title="HTML5" />
-            <Icon name="simple-icons:css3" class="text-3xl text-blue-500 hover:scale-110 transition-all duration-300 cursor-pointer drop-shadow-md" title="CSS3" />
-            <Icon name="simple-icons:nodedotjs" class="text-3xl text-green-600 hover:scale-110 transition-all duration-300 cursor-pointer drop-shadow-md" title="Node.js" />
-            <Icon name="simple-icons:git" class="text-3xl text-orange-600 hover:scale-110 transition-all duration-300 cursor-pointer drop-shadow-md" title="Git" />
+						<NuxtLink
+							to="/projetos"
+							class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-line glass-surface text-sm font-medium text-ink hover:border-line-strong btn-press"
+						>
+							<span>Explorar projetos</span>
+						</NuxtLink>
+					</div>
 
-            <div class="flex items-center justify-center w-8 h-8 rounded bg-cyan-100 dark:bg-cyan-500/10 text-cyan-600 dark:text-neon-cyan font-bold text-xs hover:scale-110 transition-all duration-300 cursor-pointer border border-cyan-300 dark:border-cyan-500/30 shadow-sm dark:shadow-[0_0_10px_rgba(0,240,255,0.2)]" title="Tailwind CSS">TW</div>
-            <div class="flex items-center justify-center w-8 h-8 rounded bg-blue-100 dark:bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold text-xs hover:scale-110 transition-all duration-300 cursor-pointer border border-blue-300 dark:border-blue-500/30 shadow-sm dark:shadow-[0_0_10px_rgba(59,130,246,0.2)]" title="TypeScript">TS</div>
-          </div>
+					<div class="hero-enter-delay-3 pt-4 border-t border-line flex flex-wrap items-center gap-2">
+						<a
+							v-for="social in socialLinks"
+							:key="social.label"
+							:href="social.href"
+							:target="social.external ? '_blank' : undefined"
+							:rel="social.external ? 'noopener noreferrer' : undefined"
+							class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-ink-secondary hover:text-ink hover:bg-surface-subtle transition-colors duration-150"
+						>
+							<Icon :name="social.icon" class="w-4 h-4" />
+							<span>{{ social.label }}</span>
+						</a>
+					</div>
+				</div>
 
-          <div class="flex flex-wrap gap-4">
-            <a href="https://www.linkedin.com/in/tiago-martins-041b48156/" target="_blank" class="glass-button px-6 py-3 rounded-lg flex items-center gap-3 text-slate-700 dark:text-white bg-white/50 dark:bg-white/5 border border-cyan-500/20 dark:border-cyan-500/20 font-medium shadow-md hover:bg-neutral-100 dark:hover:bg-cyan-500/10 group transition-all duration-200">
-              <Icon name="simple-icons:linkedin" class="text-xl text-[#0077b5] dark:text-cyan-400 group-hover:text-neon-cyan transition-colors duration-200" />
-              LinkedIn
-            </a>
-            <a href="https://github.com/tiagomdss" target="_blank" class="glass-button px-6 py-3 rounded-lg flex items-center gap-3 text-slate-700 dark:text-white bg-white/50 dark:bg-white/5 border border-cyan-500/20 dark:border-cyan-500/20 font-medium shadow-md hover:bg-neutral-100 dark:hover:bg-cyan-500/10 group transition-all duration-200">
-              <Icon name="simple-icons:github" class="text-xl text-slate-900 dark:text-cyan-400 group-hover:text-neon-cyan transition-colors duration-200" />
-              GitHub
-            </a>
-            <a href="https://www.instagram.com/eusoutinhoo" target="_blank" class="glass-button px-6 py-3 rounded-lg flex items-center gap-3 text-slate-700 dark:text-white bg-white/50 dark:bg-white/5 border border-cyan-500/20 dark:border-cyan-500/20 font-medium shadow-md hover:bg-neutral-100 dark:hover:bg-cyan-500/10 group transition-all duration-200">
-              <Icon name="simple-icons:instagram" class="text-xl text-[#E4405F] dark:text-cyan-400 group-hover:text-neon-cyan transition-colors duration-200" />
-              Instagram
-            </a>
-            <a href="mailto:tiago@martinsds.dev" class="glass-button px-6 py-3 rounded-lg flex items-center gap-3 text-slate-700 dark:text-white bg-white/50 dark:bg-white/5 border border-cyan-500/20 dark:border-cyan-500/20 font-medium shadow-md hover:bg-neutral-100 dark:hover:bg-cyan-500/10 group transition-all duration-200">
-              <Icon name="heroicons:envelope-20-solid" class="text-xl text-slate-600 dark:text-cyan-400 group-hover:text-neon-cyan transition-colors duration-200" />
-              E-mail
-            </a>
-          </div>
+				<div class="lg:col-span-5 hero-enter-delay-2">
+					<div class="relative max-w-md mx-auto lg:ml-auto rounded-3xl overflow-hidden border border-line glass-surface p-2">
+						<div class="relative aspect-[4/5] rounded-[1.25rem] overflow-hidden bg-surface-subtle">
+							<img
+								src="/tiago.jpg"
+								alt="Retrato de Tiago Martins"
+								width="480"
+								height="600"
+								fetchpriority="high"
+								class="w-full h-full object-cover object-top"
+							>
+							<div class="absolute inset-x-3 bottom-3 rounded-xl border border-white/25 dark:border-white/10 bg-white/80 dark:bg-[#101315]/80 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
+								<div>
+									<p class="font-display text-sm font-bold text-ink leading-tight">
+										Tiago Martins
+									</p>
+									<p class="text-xs text-ink-secondary">
+										Rio de Janeiro, Brasil
+									</p>
+								</div>
+								<span class="font-mono text-xs font-medium text-accent bg-accent-soft px-2.5 py-1 rounded-md tabular-nums shrink-0">
+									8+ anos
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1 rounded-md bg-white/60 dark:bg-white/5 text-xs font-semibold text-slate-600 dark:text-cyan-300 border border-cyan-500/20 dark:border-cyan-500/10 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-neon-cyan transition-all duration-200 cursor-default hover:shadow-[0_0_10px_rgba(0,240,255,0.2)]">Nuxt</span>
-            <span class="px-3 py-1 rounded-md bg-white/60 dark:bg-white/5 text-xs font-semibold text-slate-600 dark:text-cyan-300 border border-cyan-500/20 dark:border-cyan-500/10 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-neon-cyan transition-all duration-200 cursor-default hover:shadow-[0_0_10px_rgba(0,240,255,0.2)]">Vue</span>
-            <span class="px-3 py-1 rounded-md bg-white/60 dark:bg-white/5 text-xs font-semibold text-slate-600 dark:text-cyan-300 border border-cyan-500/20 dark:border-cyan-500/10 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-neon-cyan transition-all duration-200 cursor-default hover:shadow-[0_0_10px_rgba(0,240,255,0.2)]">Tailwind</span>
-            <span class="px-3 py-1 rounded-md bg-white/60 dark:bg-white/5 text-xs font-semibold text-slate-600 dark:text-cyan-300 border border-cyan-500/20 dark:border-cyan-500/10 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-neon-cyan transition-all duration-200 cursor-default hover:shadow-[0_0_10px_rgba(0,240,255,0.2)]">Acessibilidade</span>
-            <span class="px-3 py-1 rounded-md bg-white/60 dark:bg-white/5 text-xs font-semibold text-slate-600 dark:text-cyan-300 border border-cyan-500/20 dark:border-cyan-500/10 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-neon-cyan transition-all duration-200 cursor-default hover:shadow-[0_0_10px_rgba(0,240,255,0.2)]">Perf</span>
-            <span class="px-3 py-1 rounded-md bg-white/60 dark:bg-white/5 text-xs font-semibold text-slate-600 dark:text-cyan-300 border border-cyan-500/20 dark:border-cyan-500/10 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-neon-cyan transition-all duration-200 cursor-default hover:shadow-[0_0_10px_rgba(0,240,255,0.2)]">Gestão Ágil</span>
-          </div>
-        </div>
+		<!-- Pillars -->
+		<section class="max-w-6xl mx-auto px-6 lg:px-8 pb-20 lg:pb-24">
+			<div class="rounded-2xl border border-line glass-surface grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line overflow-hidden">
+				<div v-for="pillar in pillars" :key="pillar.title" class="p-7 lg:p-8">
+					<div class="w-9 h-9 rounded-lg bg-accent-soft text-accent flex items-center justify-center mb-5">
+						<Icon :name="pillar.icon" class="w-5 h-5" />
+					</div>
+					<h2 class="font-display text-lg font-bold tracking-tight text-ink mb-2">
+						{{ pillar.title }}
+					</h2>
+					<p class="text-sm text-ink-secondary leading-relaxed">
+						{{ pillar.description }}
+					</p>
+				</div>
+			</div>
+		</section>
 
-        <div class="flex justify-center lg:justify-end relative">
-          <!-- Holographic ring around photo -->
-          <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/10 via-purple-500/10 to-pink-500/10 dark:from-neon-cyan/20 dark:via-neon-purple/20 dark:to-neon-pink/20 rounded-full blur-3xl transform translate-x-4 translate-y-4 animate-pulse"></div>
-          <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full glass-panel border-4 border-cyan-500/30 dark:border-cyan-500/20 shadow-lg dark:shadow-[0_0_50px_rgba(0,240,255,0.3)] overflow-hidden flex items-center justify-center group bg-white/50 dark:bg-transparent transition-all duration-500">
-            <!-- Holographic overlay -->
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/5 to-purple-500/10 dark:via-neon-cyan/10 dark:to-neon-purple/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
-            <!-- Rotating ring effect -->
-            <div class="absolute inset-2 rounded-full border-2 border-dashed border-cyan-500/20 animate-rotate-slow pointer-events-none"></div>
-            <img src="/tiago.jpg" alt="Tiago Martins" class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100 hologram-effect" />
-          </div>
+		<!-- Featured Projects -->
+		<section id="projects" class="max-w-6xl mx-auto px-6 lg:px-8 py-16 lg:py-24 border-t border-line">
+			<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+				<div class="max-w-xl">
+					<h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-3">
+						Projetos selecionados
+					</h2>
+					<p class="text-base text-ink-secondary leading-relaxed">
+						Sistemas institucionais, dashboards de dados e aplicações web desenvolvidas com foco em clareza e desempenho.
+					</p>
+				</div>
 
-          <div class="absolute -bottom-4 -right-4 lg:bottom-10 lg:right-10 bg-white dark:bg-[#0a0a1a] p-4 rounded-2xl shadow-xl dark:shadow-[0_0_20px_rgba(0,240,255,0.3)] border border-cyan-500/30 dark:border-cyan-500/20 animate-bounce transition-all duration-200" style="animation-duration: 3s;">
-            <div class="flex items-center gap-3">
-              <div class="bg-cyan-100 dark:bg-cyan-500/20 p-2 rounded-lg border border-cyan-300 dark:border-cyan-500/40 shadow-sm dark:shadow-[0_0_10px_rgba(0,240,255,0.3)]">
-                <Icon name="heroicons:code-bracket-20-solid" class="text-cyan-600 dark:text-neon-cyan text-xl" />
-              </div>
-              <div>
-                <p class="text-xs text-slate-500 dark:text-cyan-400 font-medium transition-colors duration-200" style="font-family: 'Rajdhani', sans-serif;">Experiência</p>
-                <p class="text-sm font-bold text-slate-900 dark:text-white transition-colors duration-200">8+ Anos</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+				<NuxtLink
+					to="/projetos"
+					class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-150 shrink-0"
+				>
+					<span>Ver todos ({{ projects.length }})</span>
+					<Icon name="heroicons:arrow-right-20-solid" class="w-4 h-4" />
+				</NuxtLink>
+			</div>
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10" id="projects">
-      <div class="flex flex-col items-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4 relative inline-block drop-shadow-md transition-colors duration-200" style="font-family: 'Orbitron', sans-serif;">
-          <span class="gradient-text">Meus Projetos</span>
-          <div class="absolute -bottom-2 left-1/4 right-1/4 h-1 bg-gradient-to-r from-transparent via-neon-cyan to-transparent rounded-full opacity-70 shadow-[0_0_10px_#00f0ff]"></div>
-        </h2>
-        <p class="text-slate-600 dark:text-slate-300 text-center max-w-2xl font-light transition-colors duration-200">
-          Uma seleção de projetos recentes que demonstram minhas habilidades em design e desenvolvimento frontend.
-        </p>
-      </div>
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+				<ProjectCard v-for="project in featuredProjects" :key="project.href" :project="project" />
+			</div>
+		</section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <ProjectCard v-for="p in featuredProjects" :key="p.href" :project="p" />
-      </div>
+		<!-- Stack -->
+		<section class="max-w-6xl mx-auto px-6 lg:px-8 pb-24">
+			<div class="rounded-2xl border border-line glass-surface p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+				<div class="max-w-sm">
+					<h2 class="font-display text-lg font-bold tracking-tight text-ink mb-1">
+						Stack principal
+					</h2>
+					<p class="text-sm text-ink-secondary">
+						Tecnologias usadas no dia a dia em produção.
+					</p>
+				</div>
 
-      <div class="mt-12 flex justify-center">
-        <NuxtLink to="/projetos">
-          <button class="glass-button px-8 py-3 rounded-full text-slate-700 dark:text-white bg-white/50 dark:bg-white/5 border border-cyan-500/20 dark:border-cyan-500/20 font-medium shadow-md transition-all duration-200 hover:scale-105 hover:bg-neutral-100 dark:hover:bg-cyan-500/10">
-            Ver todos os projetos
-            <Icon name="heroicons:arrow-right-20-solid" class="ml-2 w-5 h-5 inline-block" />
-          </button>
-        </NuxtLink>
-      </div>
-    </section>
-  </main>
+				<div class="flex flex-wrap gap-2">
+					<span
+						v-for="item in coreStack"
+						:key="item.name"
+						class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line bg-surface text-xs font-medium text-ink-secondary"
+					>
+						<Icon :name="item.icon" class="w-3.5 h-3.5 text-ink" />
+						<span>{{ item.name }}</span>
+					</span>
+				</div>
+			</div>
+		</section>
+	</div>
 </template>

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { useIntersectionObserver } from '@vueuse/core'
+import { reactive, ref } from '#imports'
 
 const formData = reactive({
-  name: '',
-  email: '',
-  subject: '',
-  message: '',
+	name: '',
+	email: '',
+	subject: '',
+	message: '',
+	website: '', // Honeypot anti-spam field
 })
 
 const isSubmitted = ref(false)
@@ -13,262 +14,298 @@ const isSubmitting = ref(false)
 const isError = ref(false)
 const errorMessage = ref('')
 
-const handleSubmit = async () => {
-  isSubmitting.value = true
-  isError.value = false
-  errorMessage.value = ''
-
-  try {
-    await $fetch('/api/contact', {
-      method: 'POST',
-      body: {
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-      },
-    })
-
-    isSubmitted.value = true
-    setTimeout(() => {
-      isSubmitted.value = false
-      formData.name = ''
-      formData.email = ''
-      formData.subject = ''
-      formData.message = ''
-    }, 5000)
-  } catch (err: any) {
-    console.error(err)
-    isError.value = true
-    errorMessage.value = err.data?.message || err.message || 'Erro ao enviar mensagem. Verifique a conexão ou tente novamente mais tarde.'
-  } finally {
-    isSubmitting.value = false
-  }
-}
-
-const contactInfo = [
-  {
-    iconName: 'heroicons:phone-20-solid',
-    title: 'Telefone / WhatsApp',
-    value: '(21) 97378-1313',
-    description: 'Horário comercial',
-    link: 'https://wa.me/5521973781313',
-    colorFrom: 'from-neon-green',
-    colorTo: 'to-cyan-500',
-  },
-  {
-    iconName: 'heroicons:envelope-20-solid',
-    title: 'Email',
-    value: 'tiago.mds@live.com',
-    description: 'Resposta em até 24h',
-    link: 'mailto:tiago.mds@live.com',
-    colorFrom: 'from-neon-purple',
-    colorTo: 'to-neon-cyan',
-  },
-  {
-    iconName: 'heroicons:map-pin-20-solid',
-    title: 'Localização',
-    value: 'Rio de Janeiro, Brasil',
-    description: 'Disponível para remoto',
-    link: '#',
-    colorFrom: 'from-neon-pink',
-    colorTo: 'to-neon-purple',
-  },
+const contactChannels = [
+	{
+		icon: 'heroicons:phone-20-solid',
+		label: 'Telefone / WhatsApp',
+		value: '(21) 97378-1313',
+		hint: 'Horário comercial',
+		href: 'https://wa.me/5521973781313',
+		external: true,
+	},
+	{
+		icon: 'heroicons:envelope-20-solid',
+		label: 'E-mail',
+		value: 'tiago.mds@live.com',
+		hint: 'Resposta em até 24h úteis',
+		href: 'mailto:tiago.mds@live.com',
+		external: false,
+	},
+	{
+		icon: 'heroicons:map-pin-20-solid',
+		label: 'Localização',
+		value: 'Rio de Janeiro, Brasil',
+		hint: 'Atendimento remoto e presencial',
+		href: null,
+		external: false,
+	},
 ]
 
-const sectionRef = ref<HTMLElement | null>(null)
-const isVisible = ref(false)
+async function handleSubmit() {
+	isSubmitting.value = true
+	isError.value = false
+	errorMessage.value = ''
 
-useIntersectionObserver(sectionRef, ([entry]) => {
-  if (entry && entry.isIntersecting) isVisible.value = true
-}, { rootMargin: '-100px' })
+	try {
+		await $fetch('/api/contact', {
+			method: 'POST',
+			body: {
+				name: formData.name.trim(),
+				email: formData.email.trim(),
+				subject: formData.subject.trim(),
+				message: formData.message.trim(),
+				website: formData.website,
+			},
+		})
+
+		isSubmitted.value = true
+		formData.name = ''
+		formData.email = ''
+		formData.subject = ''
+		formData.message = ''
+		formData.website = ''
+	}
+	catch (err: any) {
+		isError.value = true
+		errorMessage.value = err?.data?.message
+			|| 'Não foi possível enviar sua mensagem agora. Tente novamente em instantes ou use o e-mail direto.'
+	}
+	finally {
+		isSubmitting.value = false
+	}
+}
+
+function resetForm() {
+	isSubmitted.value = false
+	isError.value = false
+	errorMessage.value = ''
+}
 </script>
 
 <template>
-  <section id="contato" ref="sectionRef" class="py-24 lg:py-32 px-6 relative overflow-hidden z-10">
-    <!-- Circuit board background -->
-    <div class="absolute inset-0 circuit-bg opacity-20 pointer-events-none"></div>
-    
-    <div class="max-w-7xl mx-auto relative z-10">
+	<section id="contato" class="border-t border-line bg-surface-subtle/50 py-24 lg:py-28">
+		<div class="max-w-6xl mx-auto px-6 lg:px-8">
+			<div class="max-w-2xl mb-14">
+				<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink mb-4">
+					Vamos conversar sobre seu próximo projeto
+				</h2>
+				<p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+					Disponível para liderança técnica, consultoria em operações de TI e desenvolvimento de aplicações web sob medida.
+				</p>
+			</div>
 
-      <!-- Section Header -->
-      <div class="text-center mb-16 transition-all duration-700" :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'">
-        <span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium text-neon-cyan dark:text-neon-cyan mb-4 bg-white/60 dark:bg-cyan-500/5 border border-cyan-500/30 dark:border-cyan-500/40 shadow-[0_0_15px_rgba(0,240,255,0.2)] hologram-effect" style="font-family: 'Rajdhani', sans-serif;">
-          Contato
-        </span>
-        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" style="font-family: 'Orbitron', sans-serif;">
-          <span class="text-slate-900 dark:text-white">Vamos </span>
-          <span class="bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-pink bg-clip-text text-transparent animate-neon-flicker">conversar</span>
-          <span class="text-slate-900 dark:text-white">?</span>
-        </h2>
-        <p class="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto" style="font-family: 'Rajdhani', sans-serif;">
-          Estou disponível para projetos, consultoria e novas oportunidades
-        </p>
-      </div>
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+				<div class="lg:col-span-5 space-y-4">
+					<div class="rounded-2xl border border-line glass-surface divide-y divide-line overflow-hidden">
+						<component
+							:is="channel.href ? 'a' : 'div'"
+							v-for="channel in contactChannels"
+							:key="channel.label"
+							:href="channel.href || undefined"
+							:target="channel.external ? '_blank' : undefined"
+							:rel="channel.external ? 'noopener noreferrer' : undefined"
+							class="flex items-start gap-4 p-5 transition-colors duration-150"
+							:class="channel.href ? 'hover:bg-surface-subtle/70 group' : ''"
+						>
+							<div class="w-10 h-10 rounded-xl bg-surface-subtle border border-line flex items-center justify-center shrink-0 text-accent">
+								<Icon :name="channel.icon" class="w-5 h-5" />
+							</div>
+							<div class="flex-1 min-w-0">
+								<p class="text-xs font-mono uppercase tracking-wider text-ink-muted mb-0.5">
+									{{ channel.label }}
+								</p>
+								<p class="text-sm font-semibold text-ink truncate">
+									{{ channel.value }}
+								</p>
+								<p class="text-xs text-ink-muted mt-0.5">
+									{{ channel.hint }}
+								</p>
+							</div>
+							<Icon
+								v-if="channel.href"
+								name="heroicons:arrow-up-right-20-solid"
+								class="w-4 h-4 text-ink-muted group-hover:text-accent transition-colors duration-150 shrink-0 mt-1"
+							/>
+						</component>
+					</div>
 
-      <div class="grid lg:grid-cols-5 gap-8">
+					<div class="rounded-2xl border border-line glass-surface p-5">
+						<div class="flex items-center gap-2.5 mb-4">
+							<Icon name="heroicons:clock-20-solid" class="w-4 h-4 text-accent" />
+							<h3 class="font-display text-sm font-semibold text-ink">
+								Horário de atendimento
+							</h3>
+						</div>
+						<dl class="space-y-2 text-sm tabular-nums">
+							<div class="flex items-center justify-between">
+								<dt class="text-ink-secondary">
+									Segunda a Sexta
+								</dt>
+								<dd class="font-mono text-xs font-medium text-ink">
+									09:00 – 18:00
+								</dd>
+							</div>
+							<div class="flex items-center justify-between">
+								<dt class="text-ink-secondary">
+									Sábado
+								</dt>
+								<dd class="font-mono text-xs font-medium text-ink">
+									10:00 – 14:00
+								</dd>
+							</div>
+							<div class="flex items-center justify-between">
+								<dt class="text-ink-secondary">
+									Domingo
+								</dt>
+								<dd class="font-mono text-xs font-medium text-ink-muted">
+									Fechado
+								</dd>
+							</div>
+						</dl>
+					</div>
+				</div>
 
-        <!-- Contact Info Cards -->
-        <div class="lg:col-span-2 space-y-4">
-          <a
-            v-for="(info, index) in contactInfo"
-            :key="info.title"
-            :href="info.link"
-            :target="info.link.startsWith('http') ? '_blank' : undefined"
-            :rel="info.link.startsWith('http') ? 'noopener noreferrer' : undefined"
-            class="flex items-start gap-4 p-5 rounded-2xl bg-white/60 dark:bg-[#0a0a1a]/80 border border-cyan-500/20 dark:border-cyan-500/30 shadow-lg group block hover:border-cyan-500/60 dark:hover:border-cyan-500/70 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(0,240,255,0.2)] transition-all duration-300 hologram-effect"
-            :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-            :style="{ transitionDelay: (0.3 + index * 0.1) + 's', transitionDuration: '0.7s' }"
-          >
-            <div :class="`p-3 rounded-xl bg-gradient-to-br ${info.colorFrom} ${info.colorTo} shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(0,240,255,0.3)]`">
-              <Icon :name="info.iconName" class="w-5 h-5 text-white" />
-            </div>
-            <div class="flex-1 min-w-0">
-              <h4 class="text-base font-semibold text-slate-900 dark:text-white mb-0.5" style="font-family: 'Orbitron', sans-serif;">{{ info.title }}</h4>
-              <p class="text-slate-700 dark:text-cyan-300 font-medium text-sm" style="font-family: 'Rajdhani', sans-serif;">{{ info.value }}</p>
-              <p class="text-slate-400 dark:text-slate-500 text-xs mt-1">{{ info.description }}</p>
-            </div>
-            <Icon v-if="info.link !== '#'" name="heroicons:arrow-top-right-on-square-20-solid" class="w-4 h-4 text-slate-400 dark:text-cyan-400 group-hover:text-neon-cyan transition-colors shrink-0 mt-1" />
-          </a>
+				<div class="lg:col-span-7">
+					<div class="rounded-2xl border border-line glass-surface p-6 sm:p-8">
+						<h3 class="font-display text-xl font-bold tracking-tight text-ink mb-6">
+							Envie uma mensagem
+						</h3>
 
-          <!-- Schedule card -->
-          <div
-            class="p-5 rounded-2xl bg-white/60 dark:bg-[#0a0a1a]/80 border border-cyan-500/20 dark:border-cyan-500/30 shadow-lg hologram-effect transition-all duration-700"
-            :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-            style="transition-delay: 0.6s"
-          >
-            <div class="flex items-center gap-3 mb-4">
-              <div class="p-2 rounded-lg bg-cyan-500/10 dark:bg-cyan-500/20 border border-cyan-500/30 shadow-[0_0_10px_rgba(0,240,255,0.2)]">
-                <Icon name="heroicons:clock-20-solid" class="w-5 h-5 text-neon-cyan" />
-              </div>
-              <h4 class="text-base font-semibold text-slate-900 dark:text-white" style="font-family: 'Orbitron', sans-serif;">Horários</h4>
-            </div>
-            <div class="space-y-2 text-sm" style="font-family: 'Rajdhani', sans-serif;">
-              <div class="flex justify-between">
-                <span class="text-slate-500 dark:text-slate-400">Segunda - Sexta</span>
-                <span class="font-semibold text-slate-800 dark:text-cyan-300">9h - 18h</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-500 dark:text-slate-400">Sábado</span>
-                <span class="font-semibold text-slate-800 dark:text-cyan-300">10h - 14h</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-500 dark:text-slate-400">Domingo</span>
-                <span class="font-semibold text-neon-pink dark:text-neon-pink">Fechado</span>
-              </div>
-            </div>
-          </div>
-        </div>
+						<div v-if="isSubmitted" class="py-10 text-center" role="status" aria-live="polite">
+							<div class="w-12 h-12 rounded-full bg-accent-soft text-accent flex items-center justify-center mx-auto mb-4">
+								<Icon name="heroicons:check-20-solid" class="w-6 h-6" />
+							</div>
+							<h4 class="font-display text-xl font-bold text-ink mb-2">
+								Mensagem enviada
+							</h4>
+							<p class="text-sm text-ink-secondary max-w-sm mx-auto mb-6">
+								Obrigado pelo contato. Responderei no seu e-mail assim que possível.
+							</p>
+							<button
+								type="button"
+								class="px-4 py-2 rounded-lg border border-line text-sm font-medium text-ink hover:border-line-strong btn-press"
+								@click="resetForm"
+							>
+								Enviar outra mensagem
+							</button>
+						</div>
 
-        <!-- Contact Form -->
-        <div class="lg:col-span-3">
-          <div
-            class="rounded-3xl p-8 md:p-10 bg-white/60 dark:bg-[#0a0a1a]/80 border border-cyan-500/20 dark:border-cyan-500/30 shadow-xl backdrop-blur-sm hologram-effect transition-all duration-700 relative overflow-hidden"
-            :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-            style="transition-delay: 0.4s"
-          >
-            <!-- Neon border glow -->
-            <div class="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="box-shadow: 0 0 20px rgba(0,240,255,0.1), inset 0 0 20px rgba(0,240,255,0.05);"></div>
-            
-            <div class="flex items-center gap-3 mb-8 relative z-10">
-              <Icon name="heroicons:chat-bubble-bottom-center-text-20-solid" class="w-6 h-6 text-neon-cyan drop-shadow-[0_0_8px_rgba(0,240,255,0.6)]" />
-              <h3 class="text-2xl font-bold text-slate-900 dark:text-white" style="font-family: 'Orbitron', sans-serif;">Envie uma mensagem</h3>
-            </div>
+						<form v-else class="space-y-5" @submit.prevent="handleSubmit">
+							<!-- Honeypot field for bots -->
+							<div class="hidden" aria-hidden="true">
+								<label for="contact-website">Website</label>
+								<input
+									id="contact-website"
+									v-model="formData.website"
+									type="text"
+									name="website"
+									tabindex="-1"
+									autocomplete="off"
+								>
+							</div>
 
-            <Transition name="fade" mode="out-in">
-              <div v-if="isSubmitted" key="success" class="text-center py-12 relative z-10">
-                <div class="w-20 h-20 bg-gradient-to-br from-neon-green to-neon-cyan rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_0_30px_rgba(0,240,255,0.4)] animate-float">
-                  <Icon name="heroicons:check-circle-20-solid" class="w-10 h-10 text-white" />
-                </div>
-                <h4 class="text-2xl font-bold text-slate-900 dark:text-white mb-2" style="font-family: 'Orbitron', sans-serif;">Mensagem Enviada!</h4>
-                <p class="text-slate-500 dark:text-slate-400" style="font-family: 'Rajdhani', sans-serif;">Obrigado pelo contato. Responderei em breve.</p>
-              </div>
+							<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+								<div>
+									<label for="contact-name" class="block text-sm font-medium text-ink mb-1.5">
+										Nome
+									</label>
+									<input
+										id="contact-name"
+										v-model="formData.name"
+										type="text"
+										autocomplete="name"
+										minlength="2"
+										maxlength="100"
+										placeholder="Seu nome completo"
+										required
+										class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150"
+									>
+								</div>
 
-              <form v-else key="form" class="space-y-6 relative z-10" @submit.prevent="handleSubmit">
-                <div class="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label for="contact-name" class="block text-sm font-semibold text-slate-700 dark:text-cyan-300 mb-2" style="font-family: 'Rajdhani', sans-serif;">Nome</label>
-                    <input
-                      id="contact-name"
-                      v-model="formData.name"
-                      type="text"
-                      class="w-full px-5 py-4 bg-white dark:bg-[#0f0f23] border border-slate-200 dark:border-cyan-500/20 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all text-sm hover:border-cyan-500/40"
-                      placeholder="Seu nome"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label for="contact-email" class="block text-sm font-semibold text-slate-700 dark:text-cyan-300 mb-2" style="font-family: 'Rajdhani', sans-serif;">Email</label>
-                    <input
-                      id="contact-email"
-                      v-model="formData.email"
-                      type="email"
-                      class="w-full px-5 py-4 bg-white dark:bg-[#0f0f23] border border-slate-200 dark:border-cyan-500/20 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all text-sm hover:border-cyan-500/40"
-                      placeholder="seu@email.com"
-                      required
-                    />
-                  </div>
-                </div>
+								<div>
+									<label for="contact-email" class="block text-sm font-medium text-ink mb-1.5">
+										E-mail
+									</label>
+									<input
+										id="contact-email"
+										v-model="formData.email"
+										type="email"
+										autocomplete="email"
+										maxlength="254"
+										placeholder="voce@empresa.com"
+										required
+										class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150"
+									>
+								</div>
+							</div>
 
-                <div>
-                  <label for="contact-subject" class="block text-sm font-semibold text-slate-700 dark:text-cyan-300 mb-2" style="font-family: 'Rajdhani', sans-serif;">Assunto</label>
-                  <input
-                    id="contact-subject"
-                    v-model="formData.subject"
-                    type="text"
-                    class="w-full px-5 py-4 bg-white dark:bg-[#0f0f23] border border-slate-200 dark:border-cyan-500/20 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all text-sm hover:border-cyan-500/40"
-                    placeholder="Sobre o que você quer falar?"
-                    required
-                  />
-                </div>
+							<div>
+								<label for="contact-subject" class="block text-sm font-medium text-ink mb-1.5">
+									Assunto
+								</label>
+								<input
+									id="contact-subject"
+									v-model="formData.subject"
+									type="text"
+									minlength="3"
+									maxlength="150"
+									placeholder="Consultoria, projeto web ou oportunidade"
+									required
+									class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150"
+								>
+							</div>
 
-                <div>
-                  <label for="contact-message" class="block text-sm font-semibold text-slate-700 dark:text-cyan-300 mb-2" style="font-family: 'Rajdhani', sans-serif;">Mensagem</label>
-                  <textarea
-                    id="contact-message"
-                    v-model="formData.message"
-                    rows="5"
-                    class="w-full px-5 py-4 bg-white dark:bg-[#0f0f23] border border-slate-200 dark:border-cyan-500/20 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all text-sm resize-none hover:border-cyan-500/40"
-                    placeholder="Descreva seu projeto ou necessidade..."
-                    required
-                  />
-                </div>
+							<div>
+								<div class="flex items-center justify-between mb-1.5">
+									<label for="contact-message" class="block text-sm font-medium text-ink">
+										Mensagem
+									</label>
+									<span class="text-xs font-mono text-ink-muted tabular-nums">
+										{{ formData.message.length }}/4000
+									</span>
+								</div>
+								<textarea
+									id="contact-message"
+									v-model="formData.message"
+									rows="5"
+									minlength="10"
+									maxlength="4000"
+									placeholder="Conte um pouco sobre o contexto, prazo e objetivo do projeto..."
+									required
+									class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150 resize-y"
+								/>
+							</div>
 
-                <div v-if="isError" class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 dark:text-red-400 text-sm">
-                  {{ errorMessage }}
-                </div>
+							<div
+								v-if="isError"
+								role="alert"
+								aria-live="polite"
+								class="p-3.5 rounded-lg border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300 text-sm"
+							>
+								{{ errorMessage }}
+							</div>
 
-                <button
-                  type="submit"
-                  :disabled="isSubmitting"
-                  class="w-full py-4 bg-gradient-to-r from-neon-cyan to-neon-purple text-white font-semibold rounded-xl shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:shadow-[0_0_30px_rgba(0,240,255,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed hologram-effect" style="font-family: 'Orbitron', sans-serif;"
-                >
-                  <template v-if="isSubmitting">
-                    <div class="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Enviando...
-                  </template>
-                  <template v-else>
-                    <Icon name="heroicons:paper-airplane-20-solid" class="w-5 h-5" />
-                    Enviar Mensagem
-                  </template>
-                </button>
-              </form>
-            </Transition>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
+							<button
+								type="submit"
+								:disabled="isSubmitting"
+								class="w-full sm:w-auto px-6 py-3 rounded-lg bg-ink text-canvas font-medium text-sm hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 btn-press"
+							>
+								<Icon
+									v-if="isSubmitting"
+									name="heroicons:arrow-path-20-solid"
+									class="w-4 h-4 animate-spin"
+								/>
+								<Icon
+									v-else
+									name="heroicons:paper-airplane-20-solid"
+									class="w-4 h-4"
+								/>
+								<span>{{ isSubmitting ? 'Enviando...' : 'Enviar mensagem' }}</span>
+							</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
 </template>
-
-<style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-</style>
