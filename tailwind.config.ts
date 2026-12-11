@@ -7,14 +7,14 @@ export default <Partial<Config>>{
 	theme: {
 		extend: {
 			fontFamily: {
-				display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+				display: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
 				sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
 				mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
 			},
 			colors: {
 				'primary': {
-					...colors.teal,
-					DEFAULT: colors.teal[600],
+					...colors.blue,
+					DEFAULT: colors.blue[600],
 				},
 				'canvas': 'rgb(var(--bg-rgb) / <alpha-value>)',
 				'surface': 'rgb(var(--surface-rgb) / <alpha-value>)',

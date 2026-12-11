@@ -44,7 +44,7 @@ onMounted(() => {
 
 <template>
 	<article
-		class="group flex flex-col h-full rounded-2xl border border-line glass-surface overflow-hidden hover:border-line-strong hover:-translate-y-0.5 hover:shadow-card-hover transition-[transform,border-color,box-shadow] duration-200 ease-ease-out-expo"
+		class="group flex flex-col h-full rounded-md border border-line glass-surface overflow-hidden hover:border-line-strong hover:-translate-y-0.5 hover:shadow-card-hover transition-[transform,border-color,box-shadow] duration-200 ease-ease-out-expo"
 	>
 		<a
 			:href="project.href"
@@ -86,7 +86,7 @@ onMounted(() => {
 				<span>{{ project.year }}</span>
 			</div>
 
-			<h3 class="font-display text-lg font-bold tracking-tight text-ink mb-2 leading-snug">
+			<h3 class="font-display text-lg font-semibold tracking-tight text-ink mb-2 leading-snug">
 				{{ project.title }}
 			</h3>
 
@@ -108,7 +108,7 @@ onMounted(() => {
 				:href="project.href"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="mt-auto inline-flex items-center justify-between w-full px-4 py-2.5 rounded-lg border border-line bg-canvas hover:border-accent hover:text-accent text-sm font-medium text-ink btn-press"
+				class="mt-auto inline-flex items-center justify-between w-full px-4 py-2.5 rounded border border-line bg-canvas hover:border-accent hover:text-accent text-sm font-medium text-ink btn-press"
 			>
 				<span>Visitar projeto</span>
 				<Icon

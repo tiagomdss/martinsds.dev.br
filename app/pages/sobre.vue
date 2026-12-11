@@ -59,7 +59,7 @@ const education = [
 			<section class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
 				<div class="lg:col-span-7 space-y-8">
 					<div class="space-y-4">
-						<h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-ink">
+						<h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] text-ink">
 							Sobre
 						</h1>
 						<p class="hero-enter-delay-1 text-lg sm:text-xl font-medium text-accent">
@@ -78,10 +78,10 @@ const education = [
 
 					<!-- Atuação -->
 					<div class="pt-4 space-y-4">
-						<h2 class="font-display text-xl font-bold tracking-tight text-ink">
+						<h2 class="font-display text-xl font-semibold tracking-tight text-ink">
 							Frentes de atuação
 						</h2>
-						<div class="rounded-2xl border border-line glass-surface divide-y divide-line overflow-hidden">
+						<div class="rounded-md border border-line glass-surface divide-y divide-line overflow-hidden">
 							<div v-for="item in highlights" :key="item.title" class="p-5 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-6">
 								<h3 class="font-display text-sm font-semibold text-ink sm:w-40 shrink-0">
 									{{ item.title }}
@@ -102,7 +102,7 @@ const education = [
 							<span
 								v-for="skill in skills"
 								:key="skill"
-								class="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface border border-line text-ink-secondary"
+								class="px-3 py-1.5 rounded text-xs font-medium bg-surface border border-line text-ink-secondary"
 							>
 								{{ skill }}
 							</span>
@@ -128,14 +128,14 @@ const education = [
 							href="https://www.linkedin.com/in/tiago-martins-041b48156/"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-line glass-surface text-sm font-medium text-ink hover:border-line-strong btn-press"
+							class="flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-line glass-surface text-sm font-medium text-ink hover:border-line-strong btn-press"
 						>
 							<Icon name="simple-icons:linkedin" class="w-4 h-4 text-accent" />
 							<span>LinkedIn</span>
 						</a>
 						<a
 							href="#contato"
-							class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-ink text-canvas text-sm font-medium hover:opacity-90 btn-press"
+							class="flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-ink text-canvas text-sm font-medium hover:opacity-90 btn-press"
 						>
 							<Icon name="heroicons:envelope-20-solid" class="w-4 h-4" />
 							<span>Fale comigo</span>
@@ -147,7 +147,7 @@ const education = [
 			<!-- Educação -->
 			<section class="pt-16 border-t border-line space-y-10">
 				<div class="max-w-2xl">
-					<h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-3">
+					<h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink mb-3">
 						Educação e qualificações
 					</h2>
 					<p class="text-base text-ink-secondary">
@@ -159,7 +159,7 @@ const education = [
 					<article
 						v-for="item in education"
 						:key="item.title"
-						class="rounded-2xl border border-line glass-surface p-7 flex flex-col justify-between gap-6"
+						class="rounded-md border border-line glass-surface p-7 flex flex-col justify-between gap-6"
 					>
 						<div class="space-y-3">
 							<div class="flex flex-wrap items-center justify-between gap-2">
@@ -175,7 +175,7 @@ const education = [
 							</div>
 
 							<div>
-								<h3 class="font-display text-xl font-bold tracking-tight text-ink leading-snug">
+								<h3 class="font-display text-xl font-semibold tracking-tight text-ink leading-snug">
 									{{ item.title }}
 								</h3>
 								<p class="text-sm font-medium text-accent mt-1">

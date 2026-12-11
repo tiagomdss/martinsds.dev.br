@@ -5,7 +5,16 @@ useHead({
 	title: 'Gerente de Operação de TI',
 })
 
-const { projects, featuredProjects } = useProjects()
+const { projects } = useProjects()
+
+const certificates = [
+	['Scrum Master', 'CertiProf'],
+	['Agile Leader', 'CertiProf'],
+	['Nuxt', 'Udemy'],
+	['Vue', 'Alura'],
+	['TypeScript', 'Udemy'],
+	['Tailwind CSS', 'Origamid'],
+]
 
 const pillars = [
 	{
@@ -68,126 +77,136 @@ const socialLinks = [
 
 <template>
 	<div class="relative">
-		<!-- Hero -->
-		<section class="max-w-6xl mx-auto px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
-			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-				<div class="lg:col-span-7 space-y-7">
-					<h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-ink">
-						Gerente de Operação da Tecnologia da Informação
-					</h1>
-
-					<p class="hero-enter-delay-1 text-base sm:text-lg text-ink-secondary max-w-[58ch] leading-relaxed">
-						Sou <strong class="font-semibold text-ink">Tiago Martins</strong>. Uno liderança operacional de TI com engenharia frontend para entregar produtos digitais rápidos, acessíveis e confiáveis.
+		<section class="portfolio-hero border-b border-line">
+			<div class="mx-auto grid max-w-6xl items-center gap-8 px-6 py-9 lg:grid-cols-[1.45fr_1fr] lg:gap-12 lg:px-8 lg:py-14">
+				<div class="min-w-0">
+					<p class="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-[var(--hero-red)]">
+						Operações de TI · Engenharia frontend
 					</p>
-
-					<div class="hero-enter-delay-2 flex flex-wrap items-center gap-3 pt-1">
-						<a
-							href="#contato"
-							class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-ink text-canvas text-sm font-medium hover:opacity-90 btn-press"
-						>
-							<span>Iniciar conversa</span>
-							<Icon name="heroicons:arrow-right-20-solid" class="w-4 h-4" />
-						</a>
-
-						<NuxtLink
-							to="/projetos"
-							class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-line glass-surface text-sm font-medium text-ink hover:border-line-strong btn-press"
-						>
-							<span>Explorar projetos</span>
-						</NuxtLink>
+					<h1 class="text-[clamp(2.35rem,6vw,4.55rem)] font-semibold leading-[1.06] tracking-[-0.045em] text-ink lg:text-[clamp(2.7rem,5.1vw,4.55rem)]">
+						Gerente de<br class="hidden sm:block"> <span class="text-accent">Operações de&nbsp;TI</span>
+					</h1>
+					<p class="mb-6 mt-5 max-w-[38ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+						Sou Tiago Martins. Meu trabalho vai da infraestrutura ao frontend: manter serviços confiáveis e tornar sistemas mais simples pra quem usa.
+					</p>
+					<div class="flex flex-wrap gap-2.5">
+						<a href="#projects" class="btn-press inline-flex min-h-11 items-center rounded bg-[#1744bc] px-4 text-sm font-semibold text-white hover:bg-[#13358e]">Ver projetos</a>
+						<a href="#contato" class="btn-press inline-flex min-h-11 items-center rounded border border-line bg-surface px-4 text-sm font-semibold text-ink hover:border-accent">Falar comigo</a>
 					</div>
-
-					<div class="hero-enter-delay-3 pt-4 border-t border-line flex flex-wrap items-center gap-2">
+					<div class="mt-2 flex flex-wrap gap-x-4 text-sm text-ink-secondary">
 						<a
 							v-for="social in socialLinks"
 							:key="social.label"
 							:href="social.href"
 							:target="social.external ? '_blank' : undefined"
 							:rel="social.external ? 'noopener noreferrer' : undefined"
-							class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-ink-secondary hover:text-ink hover:bg-surface-subtle transition-colors duration-150"
-						>
-							<Icon :name="social.icon" class="w-4 h-4" />
-							<span>{{ social.label }}</span>
-						</a>
+							class="inline-flex min-h-10 items-center hover:text-accent hover:underline"
+						>{{ social.label }}</a>
 					</div>
 				</div>
 
-				<div class="lg:col-span-5 hero-enter-delay-2">
-					<div class="relative max-w-md mx-auto lg:ml-auto rounded-3xl overflow-hidden border border-line glass-surface p-2">
-						<div class="relative aspect-[4/5] rounded-[1.25rem] overflow-hidden bg-surface-subtle">
-							<img
-								src="/tiago.jpg"
-								alt="Retrato de Tiago Martins"
-								width="480"
-								height="600"
-								fetchpriority="high"
-								class="w-full h-full object-cover object-top"
-							>
-							<div class="absolute inset-x-3 bottom-3 rounded-xl border border-white/25 dark:border-white/10 bg-white/80 dark:bg-[#101315]/80 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
-								<div>
-									<p class="font-display text-sm font-bold text-ink leading-tight">
-										Tiago Martins
-									</p>
-									<p class="text-xs text-ink-secondary">
-										Rio de Janeiro, Brasil
-									</p>
+				<figure class="portfolio-portrait relative m-0 aspect-[1.7] w-full max-w-[385px] justify-self-center overflow-hidden rounded border border-line-strong bg-surface shadow-card sm:aspect-[.94] lg:justify-self-end">
+					<img
+						src="/tiago.jpg"
+						alt="Retrato de Tiago Martins"
+						width="480"
+						height="600"
+						fetchpriority="high"
+						class="h-full w-full object-cover object-[center_39%]"
+					>
+					<figcaption class="absolute inset-x-2 bottom-2 flex items-center justify-between gap-3 rounded border border-line bg-surface/90 px-3 py-2 text-sm text-ink backdrop-blur-md">
+						<span><strong class="font-semibold">Tiago Martins</strong><br><span class="text-xs text-ink-secondary">Rio de Janeiro, Brasil</span></span>
+						<span class="hidden text-xs text-accent sm:inline">Liderança técnica</span>
+					</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section id="projects" aria-labelledby="portfolio-projects" class="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-16">
+			<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+				<div>
+					<p class="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--hero-red)]">Portfólio</p>
+					<h2 id="portfolio-projects" class="text-3xl font-semibold tracking-tight sm:text-4xl">Projetos selecionados</h2>
+				</div>
+				<NuxtLink to="/projetos" class="text-sm font-semibold text-accent hover:underline">Ver todos ({{ projects.length }})</NuxtLink>
+			</div>
+			<div class="grid gap-5 md:grid-cols-2">
+				<article class="overflow-hidden rounded-md border border-line bg-surface">
+					<div class="h-44 overflow-hidden border-b border-line bg-surface-subtle sm:h-52">
+						<img src="/portfolio/escola2025.png" alt="Página da Escola do CBPF 2025" loading="lazy" decoding="async" class="h-full w-full object-cover object-top">
+					</div>
+					<div class="p-5 sm:p-6">
+						<p class="mb-2 text-sm text-accent">Sistema institucional · CBPF</p>
+						<h3 class="text-xl font-semibold">Escola do CBPF</h3>
+						<p class="mt-2 text-ink-secondary">Inscrição e escolha de cursos por horário em um só fluxo para os participantes da Escola.</p>
+						<details class="mt-4 border-t border-line pt-3">
+							<summary class="cursor-pointer text-sm font-semibold text-accent">Ver estudo de caso</summary>
+							<p class="mt-3 text-sm leading-relaxed text-ink-secondary">Estruturei a inscrição com escolha de cursos por horário, regras de seleção e confirmação no mesmo fluxo.</p>
+							<a href="https://escola.cbpf.br/" class="mt-3 inline-block text-sm text-accent underline">Visitar Escola do CBPF</a>
+						</details>
+					</div>
+				</article>
+				<article class="overflow-hidden rounded-md border border-line bg-surface">
+					<div class="relative grid h-44 place-items-center border-b border-line bg-gradient-to-br from-[#142655] via-[#234fb0] to-[#722845] sm:h-52" aria-hidden="true">
+						<div class="w-3/4 max-w-sm overflow-hidden rounded border border-white/30 bg-[#edf2ff] shadow-lg">
+							<div class="bg-[#0D1B3F] px-4 py-2 text-xs text-white">Hub NTL · Correio</div>
+							<div class="grid h-[5.5rem] grid-cols-[1fr_2fr]">
+								<div class="space-y-2 bg-[#dbe6ff] p-3">
+									<div class="h-1.5 rounded bg-[#adbfdf]" /><div class="h-1.5 w-3/4 rounded bg-[#adbfdf]" />
 								</div>
-								<span class="font-mono text-xs font-medium text-accent bg-accent-soft px-2.5 py-1 rounded-md tabular-nums shrink-0">
-									8+ anos
-								</span>
+								<div class="space-y-2.5 p-3">
+									<div class="h-1.5 rounded bg-[#bdcdeb]" /><div class="h-1.5 w-4/5 rounded bg-[#bdcdeb]" /><div class="h-1.5 w-3/5 rounded bg-[#bdcdeb]" />
+								</div>
 							</div>
 						</div>
+						<span class="absolute bottom-2 right-2 text-xs text-white">Ilustração, sem dados reais</span>
 					</div>
-				</div>
+					<div class="p-5 sm:p-6">
+						<p class="mb-2 text-sm text-accent">Ambiente de trabalho · NTL</p>
+						<h3 class="text-xl font-semibold">Hub NTL</h3>
+						<p class="mt-2 text-ink-secondary">Escrita sem a caixa de entrada ao lado, navegação de pastas no notebook e gestão de assinaturas no próprio Correio.</p>
+						<details class="mt-4 border-t border-line pt-3">
+							<summary class="cursor-pointer text-sm font-semibold text-accent">Ver estudo de caso</summary>
+							<p class="mt-3 text-sm leading-relaxed text-ink-secondary">Reorganizei o espaço de escrita e a troca entre Correio, Calendário e Contatos. Também refinei a importação de assinaturas HTML para preservar seu formato.</p>
+						</details>
+					</div>
+				</article>
 			</div>
 		</section>
 
-		<!-- Pillars -->
-		<section class="max-w-6xl mx-auto px-6 lg:px-8 pb-20 lg:pb-24">
-			<div class="rounded-2xl border border-line glass-surface grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line overflow-hidden">
-				<div v-for="pillar in pillars" :key="pillar.title" class="p-7 lg:p-8">
-					<div class="w-9 h-9 rounded-lg bg-accent-soft text-accent flex items-center justify-center mb-5">
-						<Icon :name="pillar.icon" class="w-5 h-5" />
-					</div>
-					<h2 class="font-display text-lg font-bold tracking-tight text-ink mb-2">
-						{{ pillar.title }}
-					</h2>
-					<p class="text-sm text-ink-secondary leading-relaxed">
-						{{ pillar.description }}
-					</p>
-				</div>
+		<section aria-labelledby="portfolio-about" class="mx-auto grid max-w-6xl gap-7 border-t border-line px-6 py-12 lg:grid-cols-2 lg:gap-12 lg:px-8">
+			<div>
+				<p class="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--hero-red)]">Como eu atuo</p>
+				<h2 id="portfolio-about" class="text-3xl font-semibold tracking-tight sm:text-4xl">Da infraestrutura à experiência de uso.</h2>
+				<p class="mt-4 max-w-[48ch] text-ink-secondary">Um sistema não termina quando entra no ar: ele precisa continuar confiável e fazer sentido para quem usa.</p>
 			</div>
+			<dl class="divide-y divide-line border-y border-line">
+				<div v-for="pillar in pillars" :key="pillar.title" class="py-3">
+					<dt class="font-semibold">{{ pillar.title }}</dt>
+					<dd class="mt-1 text-sm leading-relaxed text-ink-secondary">{{ pillar.description }}</dd>
+				</div>
+			</dl>
 		</section>
 
-		<!-- Featured Projects -->
-		<section id="projects" class="max-w-6xl mx-auto px-6 lg:px-8 py-16 lg:py-24 border-t border-line">
-			<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-				<div class="max-w-xl">
-					<h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-3">
-						Projetos selecionados
-					</h2>
-					<p class="text-base text-ink-secondary leading-relaxed">
-						Sistemas institucionais, dashboards de dados e aplicações web desenvolvidas com foco em clareza e desempenho.
-					</p>
+		<section aria-labelledby="portfolio-certificates" class="mx-auto max-w-6xl border-t border-line px-6 py-12 lg:px-8">
+			<div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+				<div>
+					<p class="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--hero-red)]">Formação contínua</p>
+					<h2 id="portfolio-certificates" class="text-3xl font-semibold tracking-tight sm:text-4xl">Certificados em destaque</h2>
 				</div>
-
-				<NuxtLink
-					to="/projetos"
-					class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-150 shrink-0"
-				>
-					<span>Ver todos ({{ projects.length }})</span>
-					<Icon name="heroicons:arrow-right-20-solid" class="w-4 h-4" />
-				</NuxtLink>
+				<NuxtLink to="/certificados" class="text-sm font-semibold text-accent hover:underline">Ver todos os certificados</NuxtLink>
 			</div>
-
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-				<ProjectCard v-for="project in featuredProjects" :key="project.href" :project="project" />
-			</div>
+			<ul class="grid gap-px overflow-hidden rounded border border-line bg-surface-subtle sm:grid-cols-2 lg:grid-cols-3">
+				<li v-for="[name, platform] in certificates" :key="name" class="flex items-center justify-between gap-3 bg-surface px-4 py-3">
+					<span class="text-sm font-semibold">{{ name }}</span>
+					<span class="text-xs text-ink-secondary">{{ platform }}</span>
+				</li>
+			</ul>
 		</section>
 
 		<!-- Stack -->
 		<section class="max-w-6xl mx-auto px-6 lg:px-8 pb-24">
-			<div class="rounded-2xl border border-line glass-surface p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+			<div class="rounded-md border border-line glass-surface p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
 				<div class="max-w-sm">
 					<h2 class="font-display text-lg font-bold tracking-tight text-ink mb-1">
 						Stack principal
@@ -201,7 +220,7 @@ const socialLinks = [
 					<span
 						v-for="item in coreStack"
 						:key="item.name"
-						class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line bg-surface text-xs font-medium text-ink-secondary"
+						class="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-line bg-surface text-xs font-medium text-ink-secondary"
 					>
 						<Icon :name="item.icon" class="w-3.5 h-3.5 text-ink" />
 						<span>{{ item.name }}</span>

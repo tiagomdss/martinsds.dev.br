@@ -32,7 +32,7 @@ function countByCategory(category: 'Todos' | ProjectCategory) {
 	<div class="relative py-16 lg:py-24">
 		<div class="max-w-6xl mx-auto px-6 lg:px-8">
 			<div class="max-w-2xl mb-10 space-y-4">
-				<h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-ink">
+				<h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] text-ink">
 					Projetos
 				</h1>
 				<p class="hero-enter-delay-1 text-base sm:text-lg text-ink-secondary leading-relaxed">
@@ -44,7 +44,7 @@ function countByCategory(category: 'Todos' | ProjectCategory) {
 			<div
 				role="tablist"
 				aria-label="Filtrar projetos por categoria"
-				class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl border border-line glass-surface mb-10"
+				class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-md border border-line glass-surface mb-10"
 			>
 				<button
 					v-for="category in categories"
@@ -52,7 +52,7 @@ function countByCategory(category: 'Todos' | ProjectCategory) {
 					type="button"
 					role="tab"
 					:aria-selected="activeCategory === category"
-					class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-150 btn-press"
+					class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-sm font-medium transition-colors duration-150 btn-press"
 					:class="activeCategory === category
 						? 'bg-ink text-canvas'
 						: 'text-ink-secondary hover:text-ink hover:bg-surface-subtle/60'"
