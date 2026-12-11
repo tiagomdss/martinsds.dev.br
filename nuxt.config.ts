@@ -31,7 +31,6 @@ export default defineNuxtConfig({
 	srcDir: 'app',
 	modules: [
 		'@nuxt/ui',
-		'@nuxtjs/google-fonts',
 		'@vueuse/nuxt',
 		'@nuxt/icon',
 		'@nuxtjs/seo',
@@ -45,12 +44,12 @@ export default defineNuxtConfig({
 				separator: '•',
 			},
 			meta: [
-				{ name: 'theme-color', content: '#F6F7F6', media: '(prefers-color-scheme: light)' },
-				{ name: 'theme-color', content: '#0B0D0E', media: '(prefers-color-scheme: dark)' },
+				{ name: 'theme-color', content: '#F4F6FB', media: '(prefers-color-scheme: light)' },
+				{ name: 'theme-color', content: '#0C1222', media: '(prefers-color-scheme: dark)' },
 			],
 			link: [
-				{ rel: 'icon', type: 'image/png', href: '/logo-icon.png' },
-				{ rel: 'shortcut icon', type: 'image/png', href: '/logo-icon.png' },
+				{ rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/inter-latin.woff2', crossorigin: 'anonymous' },
+				{ rel: 'icon', type: 'image/svg+xml', href: '/favicon-tm.svg' },
 				{ rel: 'apple-touch-icon', href: '/logo-icon.png' },
 			],
 		},
@@ -76,14 +75,6 @@ export default defineNuxtConfig({
 		classSuffix: '',
 		storageKey: 'theme',
 		storage: 'cookie',
-	},
-	googleFonts: {
-		display: 'swap',
-		families: {
-			'Plus Jakarta Sans': [500, 600, 700, 800],
-			'Inter': [400, 500, 600],
-			'JetBrains Mono': [400, 500],
-		},
 	},
 	site: {
 		url: 'https://martinsds.dev.br/',

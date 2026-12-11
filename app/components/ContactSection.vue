@@ -86,7 +86,7 @@ function resetForm() {
 	<section id="contato" class="border-t border-line bg-surface-subtle/50 py-24 lg:py-28">
 		<div class="max-w-6xl mx-auto px-6 lg:px-8">
 			<div class="max-w-2xl mb-14">
-				<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink mb-4">
+				<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink mb-4">
 					Vamos conversar sobre seu próximo projeto
 				</h2>
 				<p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
@@ -96,7 +96,7 @@ function resetForm() {
 
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 				<div class="lg:col-span-5 space-y-4">
-					<div class="rounded-2xl border border-line glass-surface divide-y divide-line overflow-hidden">
+					<div class="rounded-md border border-line glass-surface divide-y divide-line overflow-hidden">
 						<component
 							:is="channel.href ? 'a' : 'div'"
 							v-for="channel in contactChannels"
@@ -107,7 +107,7 @@ function resetForm() {
 							class="flex items-start gap-4 p-5 transition-colors duration-150"
 							:class="channel.href ? 'hover:bg-surface-subtle/70 group' : ''"
 						>
-							<div class="w-10 h-10 rounded-xl bg-surface-subtle border border-line flex items-center justify-center shrink-0 text-accent">
+							<div class="w-10 h-10 rounded-md bg-surface-subtle border border-line flex items-center justify-center shrink-0 text-accent">
 								<Icon :name="channel.icon" class="w-5 h-5" />
 							</div>
 							<div class="flex-1 min-w-0">
@@ -129,7 +129,7 @@ function resetForm() {
 						</component>
 					</div>
 
-					<div class="rounded-2xl border border-line glass-surface p-5">
+					<div class="rounded-md border border-line glass-surface p-5">
 						<div class="flex items-center gap-2.5 mb-4">
 							<Icon name="heroicons:clock-20-solid" class="w-4 h-4 text-accent" />
 							<h3 class="font-display text-sm font-semibold text-ink">
@@ -166,8 +166,8 @@ function resetForm() {
 				</div>
 
 				<div class="lg:col-span-7">
-					<div class="rounded-2xl border border-line glass-surface p-6 sm:p-8">
-						<h3 class="font-display text-xl font-bold tracking-tight text-ink mb-6">
+					<div class="rounded-md border border-line glass-surface p-6 sm:p-8">
+						<h3 class="font-display text-xl font-semibold tracking-tight text-ink mb-6">
 							Envie uma mensagem
 						</h3>
 
@@ -175,7 +175,7 @@ function resetForm() {
 							<div class="w-12 h-12 rounded-full bg-accent-soft text-accent flex items-center justify-center mx-auto mb-4">
 								<Icon name="heroicons:check-20-solid" class="w-6 h-6" />
 							</div>
-							<h4 class="font-display text-xl font-bold text-ink mb-2">
+							<h4 class="font-display text-xl font-semibold text-ink mb-2">
 								Mensagem enviada
 							</h4>
 							<p class="text-sm text-ink-secondary max-w-sm mx-auto mb-6">
@@ -183,7 +183,7 @@ function resetForm() {
 							</p>
 							<button
 								type="button"
-								class="px-4 py-2 rounded-lg border border-line text-sm font-medium text-ink hover:border-line-strong btn-press"
+								class="px-4 py-2 rounded border border-line text-sm font-medium text-ink hover:border-line-strong btn-press"
 								@click="resetForm"
 							>
 								Enviar outra mensagem
@@ -218,7 +218,7 @@ function resetForm() {
 										maxlength="100"
 										placeholder="Seu nome completo"
 										required
-										class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150"
+										class="w-full px-3.5 py-2.5 rounded bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150"
 									>
 								</div>
 
@@ -234,7 +234,7 @@ function resetForm() {
 										maxlength="254"
 										placeholder="voce@empresa.com"
 										required
-										class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150"
+										class="w-full px-3.5 py-2.5 rounded bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150"
 									>
 								</div>
 							</div>
@@ -251,7 +251,7 @@ function resetForm() {
 									maxlength="150"
 									placeholder="Consultoria, projeto web ou oportunidade"
 									required
-									class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150"
+									class="w-full px-3.5 py-2.5 rounded bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150"
 								>
 							</div>
 
@@ -272,7 +272,7 @@ function resetForm() {
 									maxlength="4000"
 									placeholder="Conte um pouco sobre o contexto, prazo e objetivo do projeto..."
 									required
-									class="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150 resize-y"
+									class="w-full px-3.5 py-2.5 rounded bg-canvas border border-line text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors duration-150 resize-y"
 								/>
 							</div>
 
@@ -280,7 +280,7 @@ function resetForm() {
 								v-if="isError"
 								role="alert"
 								aria-live="polite"
-								class="p-3.5 rounded-lg border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300 text-sm"
+								class="p-3.5 rounded border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300 text-sm"
 							>
 								{{ errorMessage }}
 							</div>
@@ -288,7 +288,7 @@ function resetForm() {
 							<button
 								type="submit"
 								:disabled="isSubmitting"
-								class="w-full sm:w-auto px-6 py-3 rounded-lg bg-ink text-canvas font-medium text-sm hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 btn-press"
+								class="w-full sm:w-auto px-6 py-3 rounded bg-ink text-canvas font-medium text-sm hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 btn-press"
 							>
 								<Icon
 									v-if="isSubmitting"

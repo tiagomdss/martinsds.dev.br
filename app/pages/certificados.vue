@@ -63,7 +63,7 @@ function countByPlatform(platform: 'Todas' | Platform) {
 	<div class="relative py-16 lg:py-24">
 		<div class="max-w-6xl mx-auto px-6 lg:px-8">
 			<div class="max-w-2xl mb-10 space-y-4">
-				<h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-ink">
+				<h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] text-ink">
 					Certificados
 				</h1>
 				<p class="hero-enter-delay-1 text-base sm:text-lg text-ink-secondary leading-relaxed">
@@ -75,7 +75,7 @@ function countByPlatform(platform: 'Todas' | Platform) {
 			<div
 				role="tablist"
 				aria-label="Filtrar certificados por plataforma"
-				class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl border border-line glass-surface mb-10"
+				class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-md border border-line glass-surface mb-10"
 			>
 				<button
 					v-for="platform in platforms"
@@ -83,7 +83,7 @@ function countByPlatform(platform: 'Todas' | Platform) {
 					type="button"
 					role="tab"
 					:aria-selected="activePlatform === platform"
-					class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-150 btn-press"
+					class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-sm font-medium transition-colors duration-150 btn-press"
 					:class="activePlatform === platform
 						? 'bg-ink text-canvas'
 						: 'text-ink-secondary hover:text-ink hover:bg-surface-subtle/60'"
@@ -104,10 +104,10 @@ function countByPlatform(platform: 'Todas' | Platform) {
 				<div
 					v-for="cert in filteredCerts"
 					:key="`${cert.plataforma}-${cert.nome}`"
-					class="group rounded-xl border border-line glass-surface p-4 flex items-center justify-between gap-4 hover:border-line-strong hover:-translate-y-0.5 transition-[transform,border-color] duration-200 ease-ease-out-expo"
+					class="group rounded-md border border-line glass-surface p-4 flex items-center justify-between gap-4 hover:border-line-strong hover:-translate-y-0.5 transition-[transform,border-color] duration-200 ease-ease-out-expo"
 				>
 					<div class="flex items-center gap-3.5 min-w-0">
-						<div class="w-10 h-10 rounded-lg bg-surface border border-line flex items-center justify-center shrink-0 text-ink-secondary group-hover:text-accent transition-colors duration-150">
+						<div class="w-10 h-10 rounded bg-surface border border-line flex items-center justify-center shrink-0 text-ink-secondary group-hover:text-accent transition-colors duration-150">
 							<Icon :name="cert.icon" class="w-5 h-5" />
 						</div>
 						<span class="font-display text-sm font-semibold text-ink truncate">
