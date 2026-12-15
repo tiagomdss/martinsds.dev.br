@@ -53,7 +53,7 @@ A carreira vem primeiro. No final, o cenário muda para **O Imagineiro**, meu pr
 - **Escola do CBPF** — portal de inscrições, cursos e confirmação de participação.
 - **Hub NTL** — espaço de trabalho que reúne Correio, Calendário e outras ferramentas. A ilustração do portfólio não apresenta dados internos reais.
 - **Rubin Transients** — visualização de dados astronômicos.
-- **Treinamento Nuxt 4** — ensino interativo do framework, com APF integrado.
+- **Treinamento NTL** — escola de tecnologia com programação, projetos práticos e Pontos de Função.
 - **EAFExp 2025** — gestão de evento científico.
 - **Wagner Calazans** — portfólio web profissional.
 - **Convite 75 anos do CBPF** — página comemorativa interativa.

@@ -146,18 +146,14 @@ onUnmounted(() => dispose?.())
 						</button>
 					</article>
 					<article class="project reveal" data-category="Web">
-						<button class="project-open" data-project="nuxt" aria-label="Ver detalhes de Treinamento Nuxt 4">
-							<div class="art nuxt-art">
-								<div class="nuxt-symbol" aria-hidden="true">
-									<svg viewBox="0 0 100 78"><path d="M3 70L40 7l36 63H3zM58 70l20-36 20 36z" stroke="currentColor" stroke-width="7" stroke-linejoin="round" fill="none" /></svg>
-								</div><div class="code-preview">
-									<span>const</span> aprender = <b>ref</b>(true)<br>await construir(<i>'Nuxt 4'</i>)
-								</div><span class="art-caption">PLATAFORMA DE ENSINO</span>
+						<button class="project-open" data-project="nuxt" aria-label="Ver detalhes de Treinamento NTL">
+							<div class="art">
+								<img src="/portfolio/cinema/projects/treinamento-ntl.webp" alt="Tela inicial da escola de tecnologia Treinamento NTL" loading="lazy" width="1660" height="1235" style="object-position: center top"><span class="art-caption">PLATAFORMA DE ENSINO</span>
 							</div><div class="card-meta">
 								<span class="mono">WEB / 2025</span><span class="category">Produto &amp; Web</span>
 							</div><div class="card-name">
-								<h3>Treinamento Nuxt 4</h3><span class="project-plus" aria-hidden="true">+</span>
-							</div><p>Ensino interativo de Nuxt 4, com documentação e exemplos práticos.</p>
+								<h3>Treinamento NTL</h3><span class="project-plus" aria-hidden="true">+</span>
+							</div><p>Escola de tecnologia: programação, projetos práticos e Pontos de Função.</p>
 						</button>
 					</article>
 					<article class="project reveal" data-category="Institucional">

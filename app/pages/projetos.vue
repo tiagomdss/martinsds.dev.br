@@ -14,6 +14,7 @@ const previews: Record<string, string> = {
 	'wagner.png': 'wagner',
 	'eafexp2025.png': 'eafexp',
 	'convite100anos.png': 'convite',
+	'treinamento-ntl.webp': 'treinamento-ntl',
 }
 
 function preview(img?: string) {
@@ -90,6 +91,7 @@ const filteredProjects = computed(() => byCategory(activeCategory.value))
 						<div v-if="project.image" class="art catalogue-art">
 							<img
 								:src="project.image"
+								:class="{ 'training-preview': project.img === 'treinamento-ntl.webp' }"
 								:alt="`Tela de ${project.title}`"
 								:loading="index === 0 ? 'eager' : 'lazy'"
 								decoding="async"
@@ -214,6 +216,9 @@ const filteredProjects = computed(() => byCategory(activeCategory.value))
 }
 .catalogue-entry .catalogue-art img {
 	min-height: 0;
+}
+.catalogue-entry .training-preview {
+	object-position: center top;
 }
 .catalogue-entry .type-art {
 	background: repeating-radial-gradient(circle at 86% 112%, transparent 0 16px, #d8e6ec24 17px 18px), #162b3e;

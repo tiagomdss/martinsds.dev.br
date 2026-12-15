@@ -31,3 +31,14 @@ test('as páginas internas usam a identidade cinematográfica com conteúdo vis�
 	assert.match(js, /MutationObserver/)
 	assert.match(js, /disconnect\(\)/)
 })
+
+test('Treinamento NTL usa a captura enviada na home, no catálogo e nos detalhes', () => {
+	const image = 'treinamento-ntl.webp'
+	assert.match(read('app/pages/index.vue'), /data-project="nuxt" aria-label="Ver detalhes de Treinamento NTL"/)
+	assert.ok(read('app/pages/index.vue').includes(`/portfolio/cinema/projects/${image}`))
+	assert.match(read('app/composables/useProjects.ts'), /title: 'Treinamento NTL'[\s\S]*?img: 'treinamento-ntl.webp'/)
+	assert.match(read('app/pages/projetos.vue'), /'treinamento-ntl.webp': 'treinamento-ntl'/)
+	assert.match(read('app/utils/mountCinemaMotion.js'), /nuxt: \{ title: 'Treinamento NTL'/)
+	const bytes = readFileSync(`public/portfolio/cinema/projects/${image}`)
+	assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+})

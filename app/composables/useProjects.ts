@@ -71,12 +71,13 @@ export function useProjects() {
 			img: 'eafexp2024.png',
 		},
 		{
-			title: 'Treinamento Nuxt 4',
-			description: 'Plataforma de ensino do framework Nuxt 4 com documentação interativa e exemplos práticos, incluindo o trabalho integrado de APF.',
+			title: 'Treinamento NTL',
+			description: 'Escola de tecnologia NTL com trilhas de programação, desenvolvimento web, projetos práticos e Pontos de Função.',
 			tags: ['Nuxt 4', 'Vue.js', 'TypeScript', 'Tailwind'],
 			category: 'Produto & Web',
 			year: '2025',
 			href: 'https://treinamento-nuxt4.vercel.app/',
+			img: 'treinamento-ntl.webp',
 		},
 		{
 			title: 'Site NTL',
