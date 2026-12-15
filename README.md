@@ -58,6 +58,12 @@ A carreira vem primeiro. No final, o cenário muda para **O Imagineiro**, meu pr
 - **Wagner Calazans** — portfólio web profissional.
 - **Convite 75 anos do CBPF** — página comemorativa interativa.
 
+## Identidade de compartilhamento
+
+<img src="public/portfolio/cinema/social-card-v2.jpg" alt="Cartão de compartilhamento do portfólio, com Tiago Martins em retrato editorial" width="85%" />
+
+O cartão de 1200 × 630 pixels usa a fotografia aprovada e metadados Open Graph e Twitter estáticos; o favicon e o ícone de dispositivos Apple seguem a marca cinematográfica.
+
 ## Engenharia do projeto
 
 A aplicação mantém a base **Nuxt 4 + Vue 3 + TypeScript**. As quatro páginas são renderizadas pelo Nuxt e compartilham navegação, rodapé, paleta e tipografia. Os efeitos são progressivos, com CSS, `IntersectionObserver` e animações ligadas à rolagem na página inicial. A preferência `prefers-reduced-motion` desativa os movimentos de entrada e os efeitos contínuos.

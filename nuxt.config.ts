@@ -1,5 +1,8 @@
 import process from 'node:process'
 
+const socialCard = 'https://martinsds.dev.br/portfolio/cinema/social-card-v2.jpg'
+const socialAlt = 'Retrato de Tiago Martins, liderança técnica e engenharia frontend no Rio de Janeiro.'
+
 const cspDirectives = [
 	'default-src \'self\'',
 	'script-src \'self\' \'unsafe-inline\' https://va.vercel-scripts.com',
@@ -44,13 +47,22 @@ export default defineNuxtConfig({
 				separator: '•',
 			},
 			meta: [
-				{ name: 'theme-color', content: '#F4F6FB', media: '(prefers-color-scheme: light)' },
-				{ name: 'theme-color', content: '#0C1222', media: '(prefers-color-scheme: dark)' },
+				{ name: 'theme-color', content: '#121514' },
+				{ property: 'og:locale', content: 'pt_BR' },
+				{ property: 'og:image', content: socialCard },
+				{ property: 'og:image:type', content: 'image/jpeg' },
+				{ property: 'og:image:width', content: '1200' },
+				{ property: 'og:image:height', content: '630' },
+				{ property: 'og:image:alt', content: socialAlt },
+				{ name: 'twitter:card', content: 'summary_large_image' },
+				{ name: 'twitter:image', content: socialCard },
+				{ name: 'twitter:image:alt', content: socialAlt },
 			],
 			link: [
 				{ rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/inter-latin.woff2', crossorigin: 'anonymous' },
-				{ rel: 'icon', type: 'image/svg+xml', href: '/favicon-tm.svg' },
-				{ rel: 'apple-touch-icon', href: '/logo-icon.png' },
+				{ rel: 'icon', type: 'image/x-icon', sizes: '16x16 32x32 48x48', href: '/favicon.ico?v=2' },
+				{ rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/favicon-tm.svg?v=2' },
+				{ rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=2' },
 			],
 		},
 		pageTransition: { name: 'page', mode: 'out-in' },
@@ -84,6 +96,9 @@ export default defineNuxtConfig({
 		identity: {
 			type: 'Person',
 		},
+	},
+	ogImage: {
+		enabled: false,
 	},
 	linkChecker: {
 		enabled: false,
