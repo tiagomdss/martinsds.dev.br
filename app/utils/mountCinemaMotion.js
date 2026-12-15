@@ -5,10 +5,8 @@
 export function mountCinemaMotion(container) {
 	const controller = new AbortController()
 	const { signal } = controller
-	const nav = container.querySelector('.nav')
 	const hero = container.querySelector('.hero-scene')
 	const creative = container.querySelector('.creative-scene')
-	const progress = container.querySelector('.reading-progress span')
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 	const hover = matchMedia('(hover:hover) and (pointer:fine)')
 	const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n))
@@ -29,9 +27,6 @@ export function mountCinemaMotion(container) {
 
 	function frame() {
 		raf = 0
-		const y = window.scrollY
-		nav.classList.toggle('scrolled', y > 45)
-		progress.style.transform = `scaleX(${clamp(y / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`
 		if (reduced.matches) {
 			for (const [el, keys] of [[hero, ['--hs', '--hy', '--ho', '--mx', '--my']], [creative, ['--cs', '--cx', '--cr', '--co', '--ca', '--cy']]]) {
 				for (const k of keys)
@@ -93,42 +88,6 @@ export function mountCinemaMotion(container) {
 
 	for (const el of container.querySelectorAll('.reveal'))
 		io.observe(el)
-
-	const sectionObserver = new IntersectionObserver((entries) => {
-		for (const e of entries) {
-			if (e.isIntersecting) {
-				for (const a of container.querySelectorAll('.nav nav a'))
-					a.classList.toggle('active', a.hash === `#${e.target.id}`)
-			}
-		}
-	}, { rootMargin: '-25% 0px -55% 0px' })
-
-	for (const section of container.querySelectorAll('#projetos,#sobre,#criativo,#contato'))
-		sectionObserver.observe(section)
-
-	const toggle = container.querySelector('.menu-toggle')
-	const menu = container.querySelector('#nav-links')
-	function closeMenu() {
-		toggle.setAttribute('aria-expanded', 'false')
-		toggle.setAttribute('aria-label', 'Abrir menu')
-		menu.classList.remove('open')
-	}
-	toggle.addEventListener('click', () => {
-		if (toggle.getAttribute('aria-expanded') === 'true') {
-			closeMenu()
-		}
-		else {
-			toggle.setAttribute('aria-expanded', 'true')
-			toggle.setAttribute('aria-label', 'Fechar menu')
-			menu.classList.add('open')
-		}
-	}, { signal })
-	for (const link of menu.querySelectorAll('a'))
-		link.addEventListener('click', closeMenu, { signal })
-	container.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape')
-			closeMenu()
-	}, { signal })
 
 	const cards = [...container.querySelectorAll('.project')]
 	const filters = [...container.querySelectorAll('[data-filter]')]
@@ -205,7 +164,6 @@ export function mountCinemaMotion(container) {
 	return () => {
 		controller.abort()
 		io.disconnect()
-		sectionObserver.disconnect()
 		if (raf)
 			cancelAnimationFrame(raf)
 		container.classList.remove('js')

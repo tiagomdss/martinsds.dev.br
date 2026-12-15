@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { useHead } from '#imports'
 
-useHead({ title: 'Sobre' })
+useHead({
+	title: 'Sobre',
+	meta: [{
+		name: 'description',
+		content: 'Conheça Tiago Martins, gerente de Operações de TI no Rio de Janeiro, e sua trajetória em liderança técnica, arquitetura web e desenvolvimento frontend.',
+	}],
+})
 
 const skills = [
 	'Nuxt',
@@ -53,153 +59,351 @@ const education = [
 </script>
 
 <template>
-	<div class="relative py-16 lg:py-24">
-		<div class="max-w-6xl mx-auto px-6 lg:px-8 space-y-24">
-			<!-- Intro -->
-			<section class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-				<div class="lg:col-span-7 space-y-8">
-					<div class="space-y-4">
-						<h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] text-ink">
-							Sobre
-						</h1>
-						<p class="hero-enter-delay-1 text-lg sm:text-xl font-medium text-accent">
-							Gerente de Operação da Tecnologia da Informação
-						</p>
-					</div>
-
-					<div class="hero-enter-delay-2 space-y-4 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[65ch]">
-						<p>
-							Olá! Sou <strong class="font-semibold text-ink">Tiago Martins</strong>. Atuo como Gerente de Operação da Tecnologia da Informação, com foco em excelência operacional, arquitetura web e liderança técnica.
-						</p>
-						<p>
-							Construo experiências digitais modernas, acessíveis e performáticas utilizando <strong class="font-semibold text-ink">Nuxt, Vue e Tailwind CSS</strong>, unindo visão estratégica de operações, gestão ágil (Scrum) e práticas de DevOps.
-						</p>
-					</div>
-
-					<!-- Atuação -->
-					<div class="pt-4 space-y-4">
-						<h2 class="font-display text-xl font-semibold tracking-tight text-ink">
-							Frentes de atuação
-						</h2>
-						<div class="rounded-md border border-line glass-surface divide-y divide-line overflow-hidden">
-							<div v-for="item in highlights" :key="item.title" class="p-5 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-6">
-								<h3 class="font-display text-sm font-semibold text-ink sm:w-40 shrink-0">
-									{{ item.title }}
-								</h3>
-								<p class="text-sm text-ink-secondary leading-relaxed">
-									{{ item.text }}
-								</p>
-							</div>
-						</div>
-					</div>
-
-					<!-- Habilidades -->
-					<div class="pt-2 space-y-3">
-						<h2 class="font-display text-sm font-semibold text-ink">
-							Habilidades técnicas e gestão
-						</h2>
-						<div class="flex flex-wrap gap-2">
-							<span
-								v-for="skill in skills"
-								:key="skill"
-								class="px-3 py-1.5 rounded text-xs font-medium bg-surface border border-line text-ink-secondary"
-							>
-								{{ skill }}
-							</span>
-						</div>
-					</div>
+	<div class="inner-shell profile">
+		<section class="inner-hero profile-intro" aria-labelledby="profile-title">
+			<div class="profile-heading">
+				<p class="eyebrow">
+					Tiago Martins · Rio de Janeiro
+				</p>
+				<h1 id="profile-title" class="inner-title">
+					Sobre <em>mim.</em>
+				</h1>
+			</div>
+			<figure class="portrait profile-portrait">
+				<img
+					src="/portfolio/cinema/retrato.webp"
+					alt="Retrato de Tiago Martins"
+					width="1408"
+					height="1760"
+					fetchpriority="high"
+				>
+			</figure>
+			<div class="profile-copy">
+				<p class="muted">
+					Sou Tiago Martins, gerente de Operações de TI. Meu trabalho começa na infraestrutura que mantém um serviço no ar e chega até a tela de quem usa esse serviço.
+				</p>
+				<p>
+					Lidero equipes técnicas e trabalho com arquitetura web. Uso Nuxt, Vue e Tailwind CSS para criar interfaces rápidas e acessíveis. Na rotina da equipe, combino Scrum e práticas de DevOps.
+				</p>
+				<div class="inner-cta profile-links">
+					<a class="pill primary" href="#contato">Fale comigo</a>
+					<a
+						class="text-link"
+						href="https://www.linkedin.com/in/tiago-martins-041b48156/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>LinkedIn <span aria-hidden="true">↗</span></a>
 				</div>
+			</div>
+		</section>
 
-				<div class="lg:col-span-5 space-y-5">
-					<div class="rounded-3xl overflow-hidden border border-line glass-surface p-2">
-						<div class="relative aspect-[4/5] rounded-[1.25rem] overflow-hidden bg-surface-subtle">
-							<img
-								src="/portfolio/cinema/retrato.webp"
-								alt="Tiago Martins"
-								width="480"
-								height="600"
-								class="w-full h-full object-cover object-top"
-							>
-						</div>
-					</div>
-
-					<div class="grid grid-cols-2 gap-3">
-						<a
-							href="https://www.linkedin.com/in/tiago-martins-041b48156/"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-line glass-surface text-sm font-medium text-ink hover:border-line-strong btn-press"
-						>
-							<Icon name="simple-icons:linkedin" class="w-4 h-4 text-accent" />
-							<span>LinkedIn</span>
-						</a>
-						<a
-							href="#contato"
-							class="flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-ink text-canvas text-sm font-medium hover:opacity-90 btn-press"
-						>
-							<Icon name="heroicons:envelope-20-solid" class="w-4 h-4" />
-							<span>Fale comigo</span>
-						</a>
-					</div>
-				</div>
-			</section>
-
-			<!-- Educação -->
-			<section class="pt-16 border-t border-line space-y-10">
-				<div class="max-w-2xl">
-					<h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink mb-3">
-						Educação e qualificações
-					</h2>
-					<p class="text-base text-ink-secondary">
-						Trajetória acadêmica voltada à gestão de tecnologia e engenharia de software.
-					</p>
-				</div>
-
-				<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-					<article
-						v-for="item in education"
-						:key="item.title"
-						class="rounded-md border border-line glass-surface p-7 flex flex-col justify-between gap-6"
+		<section class="profile-part" aria-labelledby="work-title">
+			<div class="row-label reveal">
+				<span>01 / Frentes de atuação</span>
+				<NuxtLink to="/projetos">
+					Ver projetos <span aria-hidden="true">→</span>
+				</NuxtLink>
+			</div>
+			<div class="work-spread">
+				<figure class="intro-photo reveal">
+					<img
+						src="/portfolio/cinema/trabalho.webp"
+						alt="Tiago trabalhando com código em seu escritório"
+						width="1920"
+						height="1080"
+						loading="lazy"
 					>
-						<div class="space-y-3">
-							<div class="flex flex-wrap items-center justify-between gap-2">
-								<span class="font-mono text-xs text-ink-muted tabular-nums">
-									{{ item.period }}
-								</span>
-								<span
-									v-if="item.status"
-									class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-accent-soft text-accent"
-								>
-									{{ item.status }}
-								</span>
-							</div>
-
-							<div>
-								<h3 class="font-display text-xl font-semibold tracking-tight text-ink leading-snug">
-									{{ item.title }}
-								</h3>
-								<p class="text-sm font-medium text-accent mt-1">
-									{{ item.institution }}
-								</p>
-							</div>
-
-							<p class="text-sm text-ink-secondary leading-relaxed">
-								{{ item.description }}
-							</p>
-						</div>
-
-						<div class="flex flex-wrap gap-1.5 pt-2 border-t border-line">
-							<span
-								v-for="tag in item.tags"
-								:key="tag"
-								class="px-2.5 py-1 rounded-md text-xs font-medium bg-surface text-ink-secondary border border-line"
-							>
-								{{ tag }}
-							</span>
-						</div>
-					</article>
+				</figure>
+				<div class="work-copy">
+					<h2 id="work-title" class="display reveal">
+						Meu dia <em>a dia.</em>
+					</h2>
+					<div v-for="item in highlights" :key="item.title" class="work-line reveal">
+						<h3>{{ item.title }}</h3>
+						<p>{{ item.text }}</p>
+					</div>
 				</div>
-			</section>
-		</div>
+			</div>
+			<div class="stack-section reveal">
+				<h3 class="eyebrow">
+					Habilidades técnicas e gestão
+				</h3>
+				<div class="stack">
+					<span v-for="skill in skills" :key="skill">{{ skill }}</span>
+				</div>
+			</div>
+		</section>
+
+		<section class="profile-part" aria-labelledby="education-title">
+			<div class="row-label reveal">
+				<span>02 / Formação</span>
+				<NuxtLink to="/certificados">
+					Ver certificados <span aria-hidden="true">→</span>
+				</NuxtLink>
+			</div>
+			<h2 id="education-title" class="display reveal">
+				Educação e <em>qualificações.</em>
+			</h2>
+			<ol class="timeline">
+				<li v-for="item in education" :key="item.title" class="study reveal">
+					<div class="study-period">
+						<p>{{ item.period }}</p>
+						<span v-if="item.status" class="mono">{{ item.status }}</span>
+					</div>
+					<div class="study-detail">
+						<h3>{{ item.title }}</h3>
+						<p class="school">
+							{{ item.institution }}
+						</p>
+						<p>{{ item.description }}</p>
+						<ul class="topics" aria-label="Temas de estudo">
+							<li v-for="tag in item.tags" :key="tag">
+								{{ tag }}
+							</li>
+						</ul>
+					</div>
+				</li>
+			</ol>
+		</section>
+
+		<aside class="profile-after reveal" aria-label="Projeto pessoal">
+			<p class="eyebrow">
+				Depois do expediente
+			</p>
+			<p>
+				Nas horas livres, conto histórias de mistério e folclore brasileiro no meu canal,
+				<NuxtLink to="/#criativo">
+					O Imagineiro <span aria-hidden="true">↗</span>
+				</NuxtLink>
+			</p>
+		</aside>
 	</div>
 </template>
+
+<style scoped>
+.profile .profile-intro {
+	display: grid;
+	grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+	grid-template-rows: 1fr auto auto 1fr;
+	gap: 0 7vw;
+	padding-block: clamp(36px, 4.5vw, 72px) 0;
+}
+.profile-heading {
+	grid-row: 2;
+}
+.profile .inner-title {
+	font-size: clamp(58px, 8.3vw, 130px);
+	line-height: 1.01;
+}
+.profile .profile-portrait {
+	grid-column: 2;
+	grid-row: 1 / -1;
+	width: 100%;
+	max-width: 560px;
+	align-self: center;
+}
+.profile-copy {
+	grid-column: 1;
+	grid-row: 3;
+	max-width: 55ch;
+	animation-delay: .21s;
+}
+.profile-copy .muted {
+	color: var(--ink);
+	margin-block: 1.25em .9em;
+	line-height: 1.5;
+}
+.profile-copy p + p,
+.study-detail p,
+.work-line p {
+	color: var(--muted);
+	line-height: 1.65;
+}
+.profile .profile-links {
+	margin-block: 30px 0;
+	gap: 28px;
+}
+.profile-part {
+	margin-top: clamp(72px, 9vw, 145px);
+}
+.profile .row-label a {
+	display: inline-flex;
+	align-items: center;
+	gap: .6em;
+	min-height: 44px;
+	margin-block: -12px;
+}
+.profile .row-label a:hover {
+	color: var(--accent);
+}
+.work-spread {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 7vw;
+	align-items: start;
+}
+.work-spread .intro-photo {
+	aspect-ratio: 6/5;
+}
+.work-spread .intro-photo img {
+	object-position: 73% center;
+}
+.profile .display {
+	font-size: clamp(38px, 5.3vw, 82px);
+	line-height: 1.05;
+}
+.work-copy .display {
+	margin-bottom: 32px;
+}
+.work-line {
+	border-top: 1px solid var(--line);
+	padding-block: 23px;
+}
+.work-line:last-child {
+	padding-bottom: 0;
+}
+.work-line h3,
+.study-detail h3 {
+	font-size: clamp(22px, 2.2vw, 34px);
+	letter-spacing: -.045em;
+	font-weight: 600;
+	line-height: 1.16;
+	margin-bottom: 8px;
+}
+.timeline {
+	margin-top: clamp(35px, 5vw, 80px);
+}
+.study {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+	border-top: 1px solid var(--line);
+	padding-block: clamp(30px, 4vw, 64px);
+}
+.study-period p {
+	font-size: clamp(18px, 2vw, 32px);
+	letter-spacing: -.045em;
+}
+.study-period .mono {
+	color: var(--accent);
+	font-size: 11px;
+}
+.study-detail {
+	max-width: 64ch;
+}
+.study-detail .school {
+	color: var(--accent);
+	margin-bottom: 1em;
+}
+.topics {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 20px;
+	margin-top: 20px;
+	font-size: 14px;
+}
+.topics li {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.topics li::before {
+	content: '';
+	background: var(--accent);
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+}
+.profile-after {
+	padding-block: clamp(40px, 6vw, 92px);
+	border-top: 1px solid var(--line);
+}
+.profile-after p:last-child {
+	max-width: 38ch;
+	font-size: clamp(24px, 3.25vw, 52px);
+	line-height: 1.2;
+	letter-spacing: -.045em;
+}
+.profile-after a {
+	color: var(--accent);
+	font: italic 1.08em Georgia, serif;
+	white-space: nowrap;
+}
+.profile-after a:hover {
+	text-decoration: underline;
+	text-underline-offset: .15em;
+	text-decoration-thickness: 1px;
+}
+@media (max-width: 800px) {
+	.profile .profile-intro,
+	.work-spread,
+	.study {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto;
+		gap: 24px;
+	}
+	.profile .profile-portrait,
+	.profile-heading,
+	.profile-copy {
+		grid-column: 1;
+		grid-row: auto;
+	}
+	.profile .inner-title {
+		font-size: clamp(52px, 15vw, 92px);
+	}
+	.profile-heading .eyebrow {
+		font-size: 10px;
+		margin-bottom: 12px;
+	}
+	.profile .profile-portrait {
+		aspect-ratio: 1;
+		max-width: none;
+		max-height: 580px;
+	}
+	.profile .profile-portrait img {
+		object-position: center 14%;
+	}
+	.profile-copy .muted {
+		margin-top: 0;
+	}
+	.work-spread .intro-photo {
+		aspect-ratio: 16/10;
+	}
+	.study-period {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 16px;
+		align-items: center;
+	}
+	.profile .row-label {
+		font-size: 9px;
+		letter-spacing: .06em;
+		gap: 8px;
+	}
+}
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+	.work-spread .intro-photo {
+		position: sticky;
+		top: 110px;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.profile-portrait img {
+		animation: portrait-enter 1.2s var(--ease) both;
+	}
+	@supports (animation-timeline: view()) {
+		.work-spread .intro-photo img {
+			animation: profile-travel linear both;
+			animation-timeline: view();
+			animation-range: entry 0% exit 100%;
+		}
+	}
+}
+@keyframes portrait-enter {
+	from { transform: scale(1.08); }
+	to { transform: scale(1); }
+}
+@keyframes profile-travel {
+	from { transform: scale(1); }
+	to { transform: scale(1.13); }
+}
+</style>

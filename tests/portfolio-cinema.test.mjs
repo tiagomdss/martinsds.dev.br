@@ -12,7 +12,8 @@ test('a página principal usa a experiência cinematográfica e preserva as rota
 	assert.match(page, /class="cinema-home"/)
 	assert.match(page, /to="\/projetos"/)
 	assert.match(page, /to="\/certificados"/)
-	assert.match(page, /<ContactSection section-id="formulario-contato"/)
+	assert.match(page, /<CinemaFooter\b/)
+	assert.match(read('app/components/CinemaFooter.vue'), /<ContactSection section-id="formulario-contato"/)
 	for (const route of ['sobre', 'projetos', 'certificados']) assert.ok(existsSync(`app/pages/${route}.vue`))
 })
 
