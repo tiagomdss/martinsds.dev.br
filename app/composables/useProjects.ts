@@ -72,27 +72,11 @@ export function useProjects() {
 		},
 		{
 			title: 'Treinamento Nuxt 4',
-			description: 'Plataforma de ensino do framework Nuxt 4 com documentação interativa e exemplos práticos.',
+			description: 'Plataforma de ensino do framework Nuxt 4 com documentação interativa e exemplos práticos, incluindo o trabalho integrado de APF.',
 			tags: ['Nuxt 4', 'Vue.js', 'TypeScript', 'Tailwind'],
 			category: 'Produto & Web',
 			year: '2025',
 			href: 'https://treinamento-nuxt4.vercel.app/',
-		},
-		{
-			title: 'APF',
-			description: 'Sistema de gestão administrativa para controle de processos e fluxos de trabalho internos.',
-			tags: ['Vue.js', 'TypeScript', 'Node.js', 'Tailwind'],
-			category: 'Sistemas',
-			year: '2025',
-			href: 'https://apf-khaki.vercel.app/',
-		},
-		{
-			title: '4Vibes',
-			description: 'Aplicação de streaming de música e descoberta de artistas independentes com interface imersiva.',
-			tags: ['Vue.js', 'TypeScript', 'Node.js', 'Tailwind'],
-			category: 'Produto & Web',
-			year: '2025',
-			href: 'https://4vibes.vercel.app/',
 		},
 		{
 			title: 'Site NTL',

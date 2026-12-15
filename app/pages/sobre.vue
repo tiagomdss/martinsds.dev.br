@@ -114,7 +114,7 @@ const education = [
 					<div class="rounded-3xl overflow-hidden border border-line glass-surface p-2">
 						<div class="relative aspect-[4/5] rounded-[1.25rem] overflow-hidden bg-surface-subtle">
 							<img
-								src="/tiago.jpg"
+								src="/portfolio/cinema/retrato.webp"
 								alt="Tiago Martins"
 								width="480"
 								height="600"

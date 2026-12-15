@@ -1,76 +1,129 @@
-# 🚀 Tiago Martins — Portfolio
+<div align="center">
 
-Bem-vindo ao repositório do meu canto digital! Aqui é onde a magia do **Frontend**, a precisão da **Análise de Sistemas** e a organização da **Gestão de Projetos** se encontram para criar algo incrível.
+<img src="public/portfolio/cinema/hero.webp" alt="Tiago Martins — retrato editorial com iluminação cinematográfica âmbar" width="100%" />
 
-![Nuxt](https://img.shields.io/badge/Nuxt-4.0-00DC82?logo=nuxtdotjs&logoColor=white)
-![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vuedotjs&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-CSS-38B2AC?logo=tailwindcss&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-Deployed-black?logo=vercel&logoColor=white)
+# Tiago Martins
+
+### Tecnologia e imaginação
+
+**Operações de TI · Engenharia frontend · Criação digital**
+
+Da infraestrutura à experiência de uso. Construindo sistemas para pessoas reais.
+
+[**Portfólio**](https://martinsds.dev.br/) · [LinkedIn](https://www.linkedin.com/in/tiago-martins-041b48156/) · [GitHub](https://github.com/tiagomdss) · [O Imagineiro](https://www.instagram.com/oimagineiro/)
+
+![Nuxt](https://img.shields.io/badge/Nuxt-4-00DC82?style=for-the-badge&logo=nuxt&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue-3-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+
+</div>
+
+## Sobre
+
+Este é meu espaço digital: um portfólio que conecta gestão de operações de TI, engenharia de software, interfaces modernas e criatividade. A proposta da nova página inicial é transformar a navegação em uma narrativa visual, sem esconder o conteúdo atrás dos efeitos.
+
+A carreira vem primeiro. No final, o cenário muda para **O Imagineiro**, meu projeto pessoal de histórias brasileiras de mistério, folclore e terror.
+
+## A experiência
+
+| Capítulo | O que você encontra |
+| --- | --- |
+| **01 · Perspectiva** | Abertura cinematográfica, retrato com enquadramento específico para desktop e celular, tipografia animada e parallax. |
+| **02 · Trabalho** | Projetos selecionados, filtros por categoria, estudos de caso em diálogos acessíveis e links para aplicações públicas. |
+| **03 · Sobre** | Trajetória, frentes de atuação, tecnologias, formação e certificados. |
+| **04 · O Imagineiro** | Mudança de atmosfera, fotografia de estúdio, espiral animada pela rolagem e acesso aos canais. |
+| **05 · Contato** | Links diretos e formulário real de contato do projeto. |
+
+<div align="center">
+<img src="public/portfolio/cinema/criativo.webp" alt="Retrato de Tiago em um estúdio criativo, com iluminação azul e âmbar" width="75%" />
+
+*Um outro lado da tecnologia: histórias, som, animação e imaginação.*
+
+</div>
+
+## Projetos selecionados
+
+- **Escola do CBPF** — portal de inscrições, cursos e confirmação de participação.
+- **Hub NTL** — espaço de trabalho que reúne Correio, Calendário e outras ferramentas. A ilustração do portfólio não apresenta dados internos reais.
+- **Rubin Transients** — visualização de dados astronômicos.
+- **Treinamento Nuxt 4** — ensino interativo do framework, com APF integrado.
+- **EAFExp 2025** — gestão de evento científico.
+- **Wagner Calazans** — portfólio web profissional.
+- **Convite 75 anos do CBPF** — página comemorativa interativa.
+
+## Engenharia do projeto
+
+A aplicação mantém a base **Nuxt 4 + Vue 3 + TypeScript**. A nova homepage é renderizada pelo Nuxt; seus efeitos são progressivos, com CSS, `IntersectionObserver` e um único loop `requestAnimationFrame` acionado pela rolagem. A preferência `prefers-reduced-motion` desativa os movimentos de entrada e os efeitos contínuos.
+
+As fotos editoriais foram criadas com IA a partir de referências pessoais e otimizadas em WebP. Os enquadramentos para celular são próprios, não dependem de serviços externos de geração de imagens. Os demais conteúdos da aplicação permanecem nas rotas originais.
+
+### Estrutura
+
+```text
+app/
+├── assets/
+│   ├── css/cinema.css          # Estilos da experiência, isolados na homepage
+│   └── global.css              # Tema das demais páginas
+├── components/
+│   └── ContactSection.vue      # Formulário de contato existente
+├── composables/useProjects.ts   # Catálogo de projetos
+├── pages/
+│   ├── index.vue               # Experiência cinematográfica
+│   ├── projetos.vue            # Catálogo
+│   ├── sobre.vue               # Perfil profissional
+│   └── certificados.vue        # Certificados
+└── utils/mountCinemaMotion.js  # Rolagem, interações e descarte dos listeners
+public/portfolio/cinema/         # Retratos e miniaturas otimizados
+server/api/contact.post.ts       # Endpoint de contato
+tests/                          # Verificações da integração
+```
+
+### Rodar localmente
+
+Pré-requisitos: Node.js 22+ e pnpm.
+
+```bash
+git clone https://github.com/tiagomdss/martinsds.dev.br.git
+cd martinsds.dev.br
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Abra [http://localhost:3000](http://localhost:3000).
+
+### Comandos
+
+```bash
+pnpm lint                            # Qualidade de código
+node --test tests/portfolio-cinema.test.mjs
+pnpm build                           # Build Nuxt de produção
+pnpm preview                         # Prévia da build
+```
+
+O formulário de contato utiliza o endpoint existente com Resend. Para experimentar envios reais em um ambiente autorizado, configure `RESEND_API_KEY` e `CONTACT_EMAIL` nas variáveis de ambiente. Não commit credenciais. A navegação, o portfólio e os efeitos visuais não dependem dessas chaves.
+
+### Acessibilidade e desempenho
+
+- Navegação por teclado, foco visível e fechamento de diálogos.
+- Layout responsivo, imagens locais e carregamento tardio de conteúdo abaixo da dobra.
+- Respeito à redução de movimento do sistema operacional.
+- Sem alteração da API de contato, das configurações de segurança ou da estrutura das páginas existentes.
+
+## Contato
+
+Para conversar sobre operações de TI, engenharia, liderança técnica e experiências digitais:
+
+- [LinkedIn](https://www.linkedin.com/in/tiago-martins-041b48156/)
+- [E-mail](mailto:tiago.mds@live.com)
+- [GitHub](https://github.com/tiagomdss)
 
 ---
 
-## ✨ O que tem de bom aqui?
+<div align="center">
 
-- **🌚 Dark Mode de Elite**: Porque ninguém quer ficar cego às 3 da manhã.
-- **⚡ Performance Turbinada**: Feito com Nuxt 4 para ser mais rápido que o café derrubado no teclado.
-- **🎨 Design Premium**: Glassmorphism, animações suaves e um visual que faria até o Jony Ive dar um joinha.
-- **📱 Responsivo de Verdade**: Funciona bem no monitor ultra-wide do seu setup e naquele seu celular de 2018 com a tela trincada.
-- **📈 SEO On Point**: Para o Google me amar tanto quanto eu amo um código limpo.
+**Tiago Martins · Rio de Janeiro, Brasil**
 
----
+Código e conteúdo deste portfólio são de autoria de seus respectivos titulares. Os retratos pessoais e materiais de projetos não são licenciados para reutilização indiscriminada.
 
-## 🛠️ Tech Stack (O Coração da Máquina)
-
-- **Framework**: [Nuxt](https://nuxt.com/) (Vue.js no esteroide).
-- **Estilização**: [Tailwind CSS](https://tailwindcss.com/) (Utility-first is life).
-- **Componentes**: [Nuxt UI](https://ui.nuxt.com/) (Sleek & Professional).
-- **Ícones**: [Iconify](https://iconify.design/) (Simplesmente todos os ícones do universo).
-- **Animações**: Tailwind Animated & Transições customizadas.
-
----
-
-## 🚀 Como rodar na sua máquina
-
-Quer ver como os bits e bytes se organizam? Siga os passos:
-
-1. **Clone o monstro:**
-   ```bash
-   git clone https://github.com/tiagomdss/martinsds.dev.br.git
-   ```
-
-2. **Entre na toca:**
-   ```bash
-   cd martinsds.dev.br
-   ```
-
-3. **Alimente as dependências:**
-   ```bash
-   pnpm install
-   ```
-
-4. **Acenda as luzes:**
-   ```bash
-   pnpm dev
-   ```
-
-Agora abra `http://localhost:3000` e divirta-se!
-
----
-
-## 🤔 Fato Curioso do Projeto
-
-> Sabia que este código foi escrito com base em muito energético e uma playlist de Lo-Fi que dura 48 horas? A cada refatoração bem-sucedida, um anjo do CSS ganha um padding novo. 👼
-
----
-
-## 📫 Fale comigo
-
-Gostou do que viu? Tem uma ideia maluca? Quer me contratar para salvar o seu sistema legado?
-
-- 💼 [LinkedIn](https://www.linkedin.com/in/tiago-martins-041b48156/)
-- 📧 [E-mail](mailto:tiago@martinsds.dev)
-- 📸 [Instagram](https://www.instagram.com/eusoutinhoo)
-
----
-
-Criado com ❤️ por **Tiago Martins**. Se copiar, me paga um café! ☕
+</div>
