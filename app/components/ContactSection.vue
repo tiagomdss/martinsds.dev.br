@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { reactive, ref } from '#imports'
 
+withDefaults(defineProps<{ sectionId?: string }>(), { sectionId: 'contato' })
+
 const formData = reactive({
 	name: '',
 	email: '',
@@ -83,7 +85,7 @@ function resetForm() {
 </script>
 
 <template>
-	<section id="contato" class="border-t border-line bg-surface-subtle/50 py-24 lg:py-28">
+	<section :id="sectionId" class="border-t border-line bg-surface-subtle/50 py-24 lg:py-28">
 		<div class="max-w-6xl mx-auto px-6 lg:px-8">
 			<div class="max-w-2xl mb-14">
 				<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink mb-4">

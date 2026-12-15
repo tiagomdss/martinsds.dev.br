@@ -1,232 +1,326 @@
 <script setup lang="ts">
-import { useHead, useProjects } from '#imports'
+import { useHead } from '#imports'
+import { onMounted, onUnmounted, ref } from 'vue'
+import { mountCinemaMotion } from '~/utils/mountCinemaMotion.js'
 
+definePageMeta({ layout: false, pageTransition: false })
 useHead({
-	title: 'Gerente de Operação de TI',
+	title: 'Tecnologia e imaginação',
+	meta: [{ name: 'description', content: 'Tiago Martins — Operações de TI, engenharia frontend e criação digital.' }],
 })
 
-const { projects } = useProjects()
+const currentYear = new Date().getFullYear()
+const home = ref<HTMLElement | null>(null)
+let dispose: (() => void) | undefined
 
-const certificates = [
-	['Scrum Master', 'CertiProf'],
-	['Agile Leader', 'CertiProf'],
-	['Nuxt', 'Udemy'],
-	['Vue', 'Alura'],
-	['TypeScript', 'Udemy'],
-	['Tailwind CSS', 'Origamid'],
-]
-
-const pillars = [
-	{
-		title: 'Operações de TI',
-		description: 'Gestão de infraestrutura, alta disponibilidade, performance e continuidade de serviços críticos.',
-		icon: 'heroicons:server-stack-20-solid',
-	},
-	{
-		title: 'Engenharia Frontend',
-		description: 'Interfaces modernas em Nuxt, Vue, TypeScript e Tailwind com foco em acessibilidade e velocidade.',
-		icon: 'heroicons:code-bracket-20-solid',
-	},
-	{
-		title: 'Gestão Ágil & DevOps',
-		description: 'Liderança técnica com Scrum, melhoria contínua de pipelines CI/CD, logging e monitoramento.',
-		icon: 'heroicons:squares-2x2-20-solid',
-	},
-]
-
-const coreStack = [
-	{ name: 'Nuxt', icon: 'simple-icons:nuxtdotjs' },
-	{ name: 'Vue.js', icon: 'simple-icons:vuedotjs' },
-	{ name: 'TypeScript', icon: 'simple-icons:typescript' },
-	{ name: 'Tailwind CSS', icon: 'simple-icons:tailwindcss' },
-	{ name: 'Node.js', icon: 'simple-icons:nodedotjs' },
-	{ name: 'Java', icon: 'mdi:language-java' },
-	{ name: 'PHP', icon: 'simple-icons:php' },
-	{ name: 'MySQL', icon: 'simple-icons:mysql' },
-	{ name: 'MongoDB', icon: 'simple-icons:mongodb' },
-	{ name: 'Git', icon: 'simple-icons:git' },
-]
-
-const socialLinks = [
-	{
-		label: 'LinkedIn',
-		href: 'https://www.linkedin.com/in/tiago-martins-041b48156/',
-		icon: 'simple-icons:linkedin',
-		external: true,
-	},
-	{
-		label: 'GitHub',
-		href: 'https://github.com/tiagomdss',
-		icon: 'simple-icons:github',
-		external: true,
-	},
-	{
-		label: 'Instagram',
-		href: 'https://www.instagram.com/eusoutinhoo',
-		icon: 'simple-icons:instagram',
-		external: true,
-	},
-	{
-		label: 'E-mail',
-		href: 'mailto:tiago.mds@live.com',
-		icon: 'heroicons:envelope-20-solid',
-		external: false,
-	},
-]
+onMounted(() => {
+	if (home.value)
+		dispose = mountCinemaMotion(home.value)
+})
+onUnmounted(() => dispose?.())
 </script>
 
 <template>
-	<div class="relative">
-		<section class="portfolio-hero border-b border-line">
-			<div class="mx-auto grid max-w-6xl items-center gap-8 px-6 py-9 lg:grid-cols-[1.45fr_1fr] lg:gap-12 lg:px-8 lg:py-14">
-				<div class="min-w-0">
-					<p class="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-[var(--hero-red)]">
-						Operações de TI · Engenharia frontend
-					</p>
-					<h1 class="text-[clamp(2.35rem,6vw,4.55rem)] font-semibold leading-[1.06] tracking-[-0.045em] text-ink lg:text-[clamp(2.7rem,5.1vw,4.55rem)]">
-						Gerente de<br class="hidden sm:block"> <span class="text-accent">Operações de&nbsp;TI</span>
-					</h1>
-					<p class="mb-6 mt-5 max-w-[38ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
-						Sou Tiago Martins. Meu trabalho vai da infraestrutura ao frontend: manter serviços confiáveis e tornar sistemas mais simples pra quem usa.
-					</p>
-					<div class="flex flex-wrap gap-2.5">
-						<a href="#projects" class="btn-press inline-flex min-h-11 items-center rounded bg-[#1744bc] px-4 text-sm font-semibold text-white hover:bg-[#13358e]">Ver projetos</a>
-						<a href="#contato" class="btn-press inline-flex min-h-11 items-center rounded border border-line bg-surface px-4 text-sm font-semibold text-ink hover:border-accent">Falar comigo</a>
+	<div ref="home" class="cinema-home">
+		<a class="skip" href="#projetos">Pular para o conteúdo</a>
+		<div class="reading-progress" aria-hidden="true">
+			<span />
+		</div>
+		<header id="nav" class="nav">
+			<a class="brand" href="#inicio" aria-label="Tiago Martins, início"><span class="mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M2 6h22v4h-9v20h-4V10H2zm17 7h4l5 8 5-8h4v17h-4V19l-5 8-5-8v11h-4z" fill="currentColor" /></svg></span><span>TIAGO<br>MARTINS</span></a>
+			<nav id="nav-links" aria-label="Navegação principal">
+				<a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#criativo">O Imagineiro</a><a class="nav-contact" href="#contato">Contato</a>
+			</nav>
+			<button class="menu-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Abrir menu">
+				<span /><span />
+			</button>
+		</header>
+		<main>
+			<section id="inicio" class="hero-scene" aria-label="Apresentação">
+				<div class="hero-pin">
+					<div class="hero-media" aria-hidden="true">
+						<picture><source media="(max-width:700px)" srcset="/portfolio/cinema/hero-mobile.webp"><img src="/portfolio/cinema/hero.webp" alt="" fetchpriority="high" width="1920" height="1080"></picture>
 					</div>
-					<div class="mt-2 flex flex-wrap gap-x-4 text-sm text-ink-secondary">
-						<a
-							v-for="social in socialLinks"
-							:key="social.label"
-							:href="social.href"
-							:target="social.external ? '_blank' : undefined"
-							:rel="social.external ? 'noopener noreferrer' : undefined"
-							class="inline-flex min-h-10 items-center hover:text-accent hover:underline"
-						>{{ social.label }}</a>
+					<div class="hero-shade" /><div class="grain" aria-hidden="true" />
+					<div class="hero-cross" aria-hidden="true">
+						<span /><span />
+					</div>
+					<div class="hero-meta">
+						<span><i /> RIO DE JANEIRO, BRASIL</span><span>PORTFÓLIO / {{ currentYear }}</span>
+					</div>
+					<div class="hero-content">
+						<p class="eyebrow enter">
+							OPERAÇÕES DE TI &amp; ENGENHARIA FRONTEND
+						</p>
+						<h1 class="hero-title">
+							<span class="line"><span>Tiago</span></span><span class="line"><span>Martins<span class="dot">.</span></span></span>
+						</h1>
+						<p class="hero-sub enter">
+							Da infraestrutura à experiência de uso.<br>Construindo sistemas para pessoas reais.
+						</p>
+						<a class="pill primary enter" href="#projetos">Explorar projetos <span class="tiny-icon" aria-hidden="true">⌄</span></a>
+					</div>
+					<div class="hero-end" aria-hidden="true">
+						<span>01 / 05</span><span>ROLE PARA EXPLORAR <b /></span>
 					</div>
 				</div>
-
-				<figure class="portfolio-portrait relative m-0 aspect-[1.7] w-full max-w-[385px] justify-self-center overflow-hidden rounded border border-line-strong bg-surface shadow-card sm:aspect-[.94] lg:justify-self-end">
-					<img
-						src="/tiago.jpg"
-						alt="Retrato de Tiago Martins"
-						width="480"
-						height="600"
-						fetchpriority="high"
-						class="h-full w-full object-cover object-[center_39%]"
-					>
-					<figcaption class="absolute inset-x-2 bottom-2 flex items-center justify-between gap-3 rounded border border-line bg-surface/90 px-3 py-2 text-sm text-ink backdrop-blur-md">
-						<span><strong class="font-semibold">Tiago Martins</strong><br><span class="text-xs text-ink-secondary">Rio de Janeiro, Brasil</span></span>
-						<span class="hidden text-xs text-accent sm:inline">Liderança técnica</span>
-					</figcaption>
-				</figure>
-			</div>
-		</section>
-
-		<section id="projects" aria-labelledby="portfolio-projects" class="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-16">
-			<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
-				<div>
-					<p class="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--hero-red)]">Portfólio</p>
-					<h2 id="portfolio-projects" class="text-3xl font-semibold tracking-tight sm:text-4xl">Projetos selecionados</h2>
+			</section>
+			<section class="intro section-pad" aria-label="Visão profissional">
+				<div class="row-label reveal">
+					<span>01 / PERSPECTIVA</span><span>TECNOLOGIA COM PROPÓSITO</span>
 				</div>
-				<NuxtLink to="/projetos" class="text-sm font-semibold text-accent hover:underline">Ver todos ({{ projects.length }})</NuxtLink>
-			</div>
-			<div class="grid gap-5 md:grid-cols-2">
-				<article class="overflow-hidden rounded-md border border-line bg-surface">
-					<div class="h-44 overflow-hidden border-b border-line bg-surface-subtle sm:h-52">
-						<img src="/portfolio/escola2025.png" alt="Página da Escola do CBPF 2025" loading="lazy" decoding="async" class="h-full w-full object-cover object-top">
+				<div class="intro-grid">
+					<div class="intro-photo reveal">
+						<img src="/portfolio/cinema/perfil.webp" alt="Tiago em perfil, diante das janelas de um escritório" loading="lazy" width="1920" height="1080"><span>ESTRATÉGIA · OPERAÇÃO · PRODUTO</span>
 					</div>
-					<div class="p-5 sm:p-6">
-						<p class="mb-2 text-sm text-accent">Sistema institucional · CBPF</p>
-						<h3 class="text-xl font-semibold">Escola do CBPF</h3>
-						<p class="mt-2 text-ink-secondary">Inscrição e escolha de cursos por horário em um só fluxo para os participantes da Escola.</p>
-						<details class="mt-4 border-t border-line pt-3">
-							<summary class="cursor-pointer text-sm font-semibold text-accent">Ver estudo de caso</summary>
-							<p class="mt-3 text-sm leading-relaxed text-ink-secondary">Estruturei a inscrição com escolha de cursos por horário, regras de seleção e confirmação no mesmo fluxo.</p>
-							<a href="https://escola.cbpf.br/" class="mt-3 inline-block text-sm text-accent underline">Visitar Escola do CBPF</a>
-						</details>
-					</div>
-				</article>
-				<article class="overflow-hidden rounded-md border border-line bg-surface">
-					<div class="relative grid h-44 place-items-center border-b border-line bg-gradient-to-br from-[#142655] via-[#234fb0] to-[#722845] sm:h-52" aria-hidden="true">
-						<div class="w-3/4 max-w-sm overflow-hidden rounded border border-white/30 bg-[#edf2ff] shadow-lg">
-							<div class="bg-[#0D1B3F] px-4 py-2 text-xs text-white">Hub NTL · Correio</div>
-							<div class="grid h-[5.5rem] grid-cols-[1fr_2fr]">
-								<div class="space-y-2 bg-[#dbe6ff] p-3">
-									<div class="h-1.5 rounded bg-[#adbfdf]" /><div class="h-1.5 w-3/4 rounded bg-[#adbfdf]" />
-								</div>
-								<div class="space-y-2.5 p-3">
-									<div class="h-1.5 rounded bg-[#bdcdeb]" /><div class="h-1.5 w-4/5 rounded bg-[#bdcdeb]" /><div class="h-1.5 w-3/5 rounded bg-[#bdcdeb]" />
-								</div>
-							</div>
+					<div class="intro-text">
+						<p class="eyebrow reveal">
+							O QUE MOVE MEU TRABALHO
+						</p><h2 class="display reveal">
+							Sistemas que<br>funcionam.<br><em>Pessoas que importam.</em>
+						</h2><p class="muted reveal">
+							Lidero operações de TI, conectando infraestrutura, engenharia frontend e gestão de entregas. Meu foco é tornar serviços confiáveis, interfaces intuitivas e processos sustentáveis.
+						</p><div class="small-rule reveal">
+							<span>INFRAESTRUTURA</span><span>WEB</span><span>GESTÃO</span>
 						</div>
-						<span class="absolute bottom-2 right-2 text-xs text-white">Ilustração, sem dados reais</span>
 					</div>
-					<div class="p-5 sm:p-6">
-						<p class="mb-2 text-sm text-accent">Ambiente de trabalho · NTL</p>
-						<h3 class="text-xl font-semibold">Hub NTL</h3>
-						<p class="mt-2 text-ink-secondary">Escrita sem a caixa de entrada ao lado, navegação de pastas no notebook e gestão de assinaturas no próprio Correio.</p>
-						<details class="mt-4 border-t border-line pt-3">
-							<summary class="cursor-pointer text-sm font-semibold text-accent">Ver estudo de caso</summary>
-							<p class="mt-3 text-sm leading-relaxed text-ink-secondary">Reorganizei o espaço de escrita e a troca entre Correio, Calendário e Contatos. Também refinei a importação de assinaturas HTML para preservar seu formato.</p>
-						</details>
-					</div>
-				</article>
-			</div>
-		</section>
-
-		<section aria-labelledby="portfolio-about" class="mx-auto grid max-w-6xl gap-7 border-t border-line px-6 py-12 lg:grid-cols-2 lg:gap-12 lg:px-8">
-			<div>
-				<p class="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--hero-red)]">Como eu atuo</p>
-				<h2 id="portfolio-about" class="text-3xl font-semibold tracking-tight sm:text-4xl">Da infraestrutura à experiência de uso.</h2>
-				<p class="mt-4 max-w-[48ch] text-ink-secondary">Um sistema não termina quando entra no ar: ele precisa continuar confiável e fazer sentido para quem usa.</p>
-			</div>
-			<dl class="divide-y divide-line border-y border-line">
-				<div v-for="pillar in pillars" :key="pillar.title" class="py-3">
-					<dt class="font-semibold">{{ pillar.title }}</dt>
-					<dd class="mt-1 text-sm leading-relaxed text-ink-secondary">{{ pillar.description }}</dd>
 				</div>
-			</dl>
-		</section>
-
-		<section aria-labelledby="portfolio-certificates" class="mx-auto max-w-6xl border-t border-line px-6 py-12 lg:px-8">
-			<div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-				<div>
-					<p class="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--hero-red)]">Formação contínua</p>
-					<h2 id="portfolio-certificates" class="text-3xl font-semibold tracking-tight sm:text-4xl">Certificados em destaque</h2>
+			</section>
+			<section id="projetos" class="work section-pad">
+				<div class="row-label reveal">
+					<span>02 / TRABALHOS SELECIONADOS</span><span>2024 — 2026</span>
 				</div>
-				<NuxtLink to="/certificados" class="text-sm font-semibold text-accent hover:underline">Ver todos os certificados</NuxtLink>
-			</div>
-			<ul class="grid gap-px overflow-hidden rounded border border-line bg-surface-subtle sm:grid-cols-2 lg:grid-cols-3">
-				<li v-for="[name, platform] in certificates" :key="name" class="flex items-center justify-between gap-3 bg-surface px-4 py-3">
-					<span class="text-sm font-semibold">{{ name }}</span>
-					<span class="text-xs text-ink-secondary">{{ platform }}</span>
-				</li>
-			</ul>
-		</section>
-
-		<!-- Stack -->
-		<section class="max-w-6xl mx-auto px-6 lg:px-8 pb-24">
-			<div class="rounded-md border border-line glass-surface p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-				<div class="max-w-sm">
-					<h2 class="font-display text-lg font-bold tracking-tight text-ink mb-1">
-						Stack principal
-					</h2>
-					<p class="text-sm text-ink-secondary">
-						Tecnologias usadas no dia a dia em produção.
+				<div class="section-head">
+					<h2 class="display reveal">
+						Ideias em<br><em>produção.</em>
+					</h2><p class="muted reveal">
+						Projetos que conectam pessoas, dados e tecnologia. Da pesquisa científica aos sistemas do dia a dia.
 					</p>
 				</div>
-
-				<div class="flex flex-wrap gap-2">
-					<span
-						v-for="item in coreStack"
-						:key="item.name"
-						class="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-line bg-surface text-xs font-medium text-ink-secondary"
-					>
-						<Icon :name="item.icon" class="w-3.5 h-3.5 text-ink" />
-						<span>{{ item.name }}</span>
-					</span>
+				<div class="filterbar reveal" aria-label="Filtrar projetos">
+					<button data-filter="all" aria-pressed="true">
+						Todos
+					</button><button data-filter="Institucional" aria-pressed="false">
+						Institucional
+					</button><button data-filter="Sistemas" aria-pressed="false">
+						Sistemas
+					</button><button data-filter="Web" aria-pressed="false">
+						Produto &amp; Web
+					</button><span id="work-count" class="mono" aria-live="polite">7 PROJETOS</span>
 				</div>
-			</div>
-		</section>
+				<div id="work-grid" class="work-grid">
+					<article class="project lead reveal" data-category="Institucional">
+						<button class="project-open" data-project="escola" aria-label="Ver detalhes de Escola do CBPF">
+							<div class="art escola-art">
+								<img src="/portfolio/cinema/projects/escola.webp" alt="Captura do portal Escola do CBPF" loading="lazy" width="1440" height="900"><span class="art-caption">PORTAL DE INSCRIÇÕES</span>
+							</div><div class="card-meta">
+								<span class="mono">CBPF &nbsp; / &nbsp; 2025</span><span class="category">Institucional</span>
+							</div><div class="card-name">
+								<h3>Escola do CBPF</h3><span class="project-plus" aria-hidden="true">+</span>
+							</div><p>Inscrição, seleção de cursos e confirmação num único fluxo.</p>
+						</button>
+					</article>
+					<article class="project lead reveal" data-category="Sistemas">
+						<button class="project-open" data-project="hub" aria-label="Ver detalhes de Hub NTL">
+							<div class="art hub-art">
+								<div class="mock">
+									<div class="mock-bar">
+										<b>Hub <span>NTL</span></b><span>Correio</span><i />
+									</div><div class="mock-body">
+										<div class="mock-sidebar">
+											<b>Caixas de entrada</b><span>Entrada</span><span>Enviados</span><span>Rascunhos</span><span>Assinaturas</span>
+										</div><div class="mock-content">
+											<b>Nova mensagem</b><div class="mline" /><div class="mline" /><div class="mline short" /><div class="mock-sign">
+												Assinatura HTML <span>▾</span>
+											</div><div class="m-send">
+												Enviar
+											</div>
+										</div>
+									</div>
+								</div><span class="art-caption">ILUSTRAÇÃO DO PRODUTO</span>
+							</div><div class="card-meta">
+								<span class="mono">NTL &nbsp; / &nbsp; 2026</span><span class="category">Sistemas</span>
+							</div><div class="card-name">
+								<h3>Hub NTL</h3><span class="project-plus" aria-hidden="true">+</span>
+							</div><p>Um sistema de sistemas para correio, calendário e ferramentas de trabalho.</p>
+						</button>
+					</article>
+					<article class="project reveal" data-category="Sistemas">
+						<button class="project-open" data-project="rubin" aria-label="Ver detalhes de Rubin Transients">
+							<div class="art">
+								<img src="/portfolio/cinema/projects/rubin.webp" alt="Dashboard astronômico Rubin Transients" loading="lazy" width="1440" height="900"><span class="art-caption">VISUALIZAÇÃO DE DADOS</span>
+							</div><div class="card-meta">
+								<span class="mono">CBPF / 2025</span><span class="category">Sistemas</span>
+							</div><div class="card-name">
+								<h3>Rubin Transients</h3><span class="project-plus" aria-hidden="true">+</span>
+							</div><p>Visualização de dados astronômicos do observatório Vera C. Rubin.</p>
+						</button>
+					</article>
+					<article class="project reveal" data-category="Web">
+						<button class="project-open" data-project="nuxt" aria-label="Ver detalhes de Treinamento Nuxt 4">
+							<div class="art nuxt-art">
+								<div class="nuxt-symbol" aria-hidden="true">
+									<svg viewBox="0 0 100 78"><path d="M3 70L40 7l36 63H3zM58 70l20-36 20 36z" stroke="currentColor" stroke-width="7" stroke-linejoin="round" fill="none" /></svg>
+								</div><div class="code-preview">
+									<span>const</span> aprender = <b>ref</b>(true)<br>await construir(<i>'Nuxt 4'</i>)
+								</div><span class="art-caption">PLATAFORMA DE ENSINO</span>
+							</div><div class="card-meta">
+								<span class="mono">WEB / 2025</span><span class="category">Produto &amp; Web</span>
+							</div><div class="card-name">
+								<h3>Treinamento Nuxt 4</h3><span class="project-plus" aria-hidden="true">+</span>
+							</div><p>Ensino interativo de Nuxt 4, com documentação e exemplos práticos.</p>
+						</button>
+					</article>
+					<article class="project reveal" data-category="Institucional">
+						<button class="project-open" data-project="eafexp" aria-label="Ver detalhes de EAFExp 2025">
+							<div class="art">
+								<img src="/portfolio/cinema/projects/eafexp.webp" alt="Sistema do evento EAFExp 2025" loading="lazy" width="1440" height="900"><span class="art-caption">GESTÃO CIENTÍFICA</span>
+							</div><div class="card-meta">
+								<span class="mono">CBPF / 2025</span><span class="category">Institucional</span>
+							</div><div class="card-name">
+								<h3>EAFExp 2025</h3><span class="project-plus" aria-hidden="true">+</span>
+							</div><p>Gestão de evento científico, submissão e networking.</p>
+						</button>
+					</article>
+					<article class="project reveal" data-category="Web">
+						<button class="project-open" data-project="wagner" aria-label="Ver detalhes de portfólio Wagner Calazans">
+							<div class="art">
+								<img src="/portfolio/cinema/projects/wagner.webp" alt="Portfólio Wagner Calazans" loading="lazy" width="1440" height="900"><span class="art-caption">PORTFÓLIO WEB</span>
+							</div><div class="card-meta">
+								<span class="mono">WEB / 2025</span><span class="category">Produto &amp; Web</span>
+							</div><div class="card-name">
+								<h3>Wagner Calazans</h3><span class="project-plus" aria-hidden="true">+</span>
+							</div><p>Portfólio interativo de administração de sistemas Linux.</p>
+						</button>
+					</article>
+					<article class="project reveal" data-category="Institucional">
+						<button class="project-open" data-project="convite" aria-label="Ver detalhes de Convite 75 anos">
+							<div class="art">
+								<img src="/portfolio/cinema/projects/convite.webp" alt="Página do convite dos 75 anos do CBPF" loading="lazy" width="1440" height="900"><span class="art-caption">EXPERIÊNCIA INTERATIVA</span>
+							</div><div class="card-meta">
+								<span class="mono">CBPF / 2024</span><span class="category">Institucional</span>
+							</div><div class="card-name">
+								<h3>Convite 75 anos</h3><span class="project-plus" aria-hidden="true">+</span>
+							</div><p>Landing page comemorativa, com animações interativas.</p>
+						</button>
+					</article>
+				</div>
+				<p class="work-foot reveal">
+					<NuxtLink to="/projetos" class="text-link">
+						Ver o catálogo completo do portfólio atual
+					</NuxtLink>
+				</p>
+			</section>
+			<section id="sobre" class="about section-pad">
+				<div class="row-label reveal">
+					<span>03 / SOBRE</span><span>HUMANO POR TRÁS DA TELA</span>
+				</div>
+				<div class="about-grid">
+					<div class="portrait reveal">
+						<img src="/portfolio/cinema/retrato.webp" alt="Retrato editorial de Tiago Martins" width="1408" height="1760" loading="lazy"><div class="portrait-caption">
+							<span>TIAGO MARTINS</span><span>RIO / BR</span>
+						</div>
+					</div>
+					<div class="about-copy">
+						<p class="eyebrow reveal">
+							LIDERANÇA TÉCNICA
+						</p><h2 class="display reveal">
+							Sempre em<br><em>movimento.</em>
+						</h2><p class="muted reveal">
+							Gerente de Operações de TI, com atuação em sistemas de informação, arquitetura web e liderança técnica. Gosto de unir a visão estratégica da operação ao cuidado com os detalhes de cada experiência.
+						</p><div class="pillars">
+							<details class="reveal" open>
+								<summary>Operações de TI <span>+</span></summary><p>Infraestrutura, disponibilidade, performance e continuidade de serviços críticos.</p>
+							</details>
+							<details class="reveal">
+								<summary>Engenharia frontend <span>+</span></summary><p>Nuxt, Vue, TypeScript e Tailwind, com foco em acessibilidade e performance.</p>
+							</details>
+							<details class="reveal">
+								<summary>Gestão ágil e DevOps <span>+</span></summary><p>Scrum, liderança técnica, CI/CD, logging e monitoramento.</p>
+							</details>
+						</div>
+					</div>
+				</div>
+				<div class="stack-section reveal">
+					<p class="eyebrow">
+						FERRAMENTAS DO DIA A DIA
+					</p><div class="stack">
+						<span>Nuxt</span><span>Vue.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Node.js</span><span>Java</span><span>PHP</span><span>MySQL</span><span>MongoDB</span><span>Git</span>
+					</div>
+				</div>
+				<div class="career-grid reveal">
+					<div>
+						<p class="eyebrow">
+							FORMAÇÃO
+						</p><h3>MBA em Gestão de TI</h3><p>Universidade Veiga de Almeida · 2026 – presente</p><h3>Gestão de Tecnologia da Informação</h3><p>Graduação · 2018 – 2020</p>
+					</div><div>
+						<p class="eyebrow">
+							CERTIFICAÇÕES E CURSOS
+						</p><div class="certs">
+							<span>Scrum Master · CertiProf</span><span>Agile Leader · CertiProf</span><span>Nuxt · Udemy</span><span>Vue · Alura</span><span>TypeScript · Udemy</span><span>Tailwind CSS · Origamid</span>
+						</div><NuxtLink to="/certificados" class="text-link">
+							Ver certificados
+						</NuxtLink>
+					</div>
+				</div>
+			</section>
+			<section id="criativo" class="creative-scene">
+				<div class="creative-pin">
+					<div class="creative-photo">
+						<img src="/portfolio/cinema/criativo.webp" alt="Tiago Martins em seu estúdio criativo" loading="lazy" width="1920" height="1080">
+					</div><div class="creative-overlay" /><div class="creative-orbit" aria-hidden="true">
+						<svg viewBox="0 0 400 400"><defs><linearGradient id="ring"><stop stop-color="#e8aa63" /><stop offset="1" stop-color="#e8aa63" stop-opacity="0" /></linearGradient></defs><circle cx="200" cy="200" r="186" stroke="url(#ring)" stroke-width="1" fill="none" /><circle cx="200" cy="200" r="155" stroke="#b97948" stroke-dasharray="2 14" fill="none" /><path d="M200 110c-50 0-90 40-90 90s40 90 90 90 64-34 64-68-32-61-64-61-44 23-44 39 22 33 44 33" fill="none" stroke="#efb06c" stroke-width="3" stroke-linecap="round" /></svg>
+					</div>
+					<div class="creative-copy">
+						<p class="eyebrow">
+							04 / DEPOIS DO EXPEDIENTE
+						</p><h2>O<br><em>Imagineiro.</em></h2><p>Quando a tecnologia encontra a imaginação. Histórias brasileiras de mistério, folclore e terror, criadas com direção visual, som e animação.</p><div class="creative-links">
+							<a class="pill primary" href="https://www.instagram.com/oimagineiro/" target="_blank" rel="noopener noreferrer">Conheça o canal</a><a class="text-link" href="https://www.tiktok.com/@oimagineiro" target="_blank" rel="noopener noreferrer">TikTok</a>
+						</div>
+					</div>
+					<div class="scene-footer">
+						<span>STORYTELLING · ANIMAÇÃO · SOM</span><span>UM PROJETO PESSOAL</span>
+					</div>
+				</div>
+			</section>
+			<section class="gallery section-pad" aria-label="Galeria editorial">
+				<div class="row-label reveal">
+					<span>O MESMO OLHAR, NOVOS ÂNGULOS</span><span>RETRATOS EDITORIAIS</span>
+				</div>
+				<div class="gallery-grid">
+					<figure class="reveal">
+						<img src="/portfolio/cinema/trabalho.webp" alt="Tiago trabalhando com código em seu escritório" loading="lazy" width="1920" height="1080"><figcaption>Operação</figcaption>
+					</figure>
+					<figure class="reveal">
+						<img src="/portfolio/cinema/corredor.webp" alt="Tiago em um corredor de arquitetura contemporânea" loading="lazy" width="1080" height="1920"><figcaption>Perspectiva</figcaption>
+					</figure>
+				</div>
+				<p class="gallery-note">
+					Retratos editoriais criados com IA a partir de referências pessoais.
+				</p>
+			</section>
+			<footer id="contato" class="contact section-pad">
+				<div class="row-label reveal">
+					<span>05 / CONTATO</span><span>TECNOLOGIA · CRIATIVIDADE · RIO DE JANEIRO</span>
+				</div><div class="contact-inner reveal">
+					<h2>Vamos<br><em>conversar.</em></h2><div><p>Sobre liderança técnica, operações de TI, produtos digitais ou uma boa história.</p><a class="pill primary" href="mailto:tiago.mds@live.com">Enviar e-mail</a><a class="text-link" href="https://www.linkedin.com/in/tiago-martins-041b48156/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+				</div><details class="contact-inline">
+					<summary>Enviar mensagem pelo formulário</summary><ContactSection section-id="formulario-contato" />
+				</details><div class="foot-bottom">
+					<a href="#inicio" class="brand">TM<span class="dot">.</span></a><span>© Tiago Martins {{ currentYear }}</span><a href="https://github.com/tiagomdss" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#inicio" class="back-top">Voltar ao topo</a>
+				</div>
+			</footer>
+		</main>
+		<dialog id="project-dialog" class="project-dialog">
+			<div class="dialog-top">
+				<p id="dialog-label" class="eyebrow">
+					PROJETO
+				</p><button id="dialog-close" aria-label="Fechar detalhes">
+					×
+				</button>
+			</div><h2 id="dialog-title" /><p id="dialog-copy" /><div id="dialog-tags" /><a id="dialog-link" class="pill primary" target="_blank" rel="noopener noreferrer">Visitar projeto</a>
+		</dialog>
 	</div>
 </template>
+
+<style src="~/assets/css/cinema.css"></style>
