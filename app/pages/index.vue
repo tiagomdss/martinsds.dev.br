@@ -170,12 +170,12 @@ onUnmounted(() => dispose?.())
 					<article class="project reveal" data-category="Web">
 						<button class="project-open" data-project="wagner" aria-label="Ver detalhes de portfólio Wagner Calazans">
 							<div class="art">
-								<img src="/portfolio/cinema/projects/wagner.webp" alt="Portfólio Wagner Calazans" loading="lazy" width="1440" height="900"><span class="art-caption">PORTFÓLIO WEB</span>
+								<img src="/portfolio/cinema/projects/wagner-v2.webp" alt="Portfólio Wagner Calazans" loading="lazy" width="1440" height="900"><span class="art-caption">PORTFÓLIO WEB</span>
 							</div><div class="card-meta">
-								<span class="mono">WEB / 2025</span><span class="category">Produto &amp; Web</span>
+								<span class="mono">WEB / 2026</span><span class="category">Produto &amp; Web</span>
 							</div><div class="card-name">
 								<h3>Wagner Calazans</h3><span class="project-plus" aria-hidden="true">+</span>
-							</div><p>Portfólio interativo de administração de sistemas Linux.</p>
+							</div><p>Portfólio de infraestrutura Linux com diagramas animados.</p>
 						</button>
 					</article>
 					<article class="project reveal" data-category="Institucional">

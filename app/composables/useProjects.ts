@@ -35,12 +35,12 @@ export function useProjects() {
 		},
 		{
 			title: 'Wagner Calazans',
-			description: 'Portfólio interativo de Wagner Calazans, Administrador de Sistemas Linux Sênior.',
-			tags: ['Portfólio', 'Linux', 'Web'],
+			description: 'Portfólio de um administrador de sistemas Linux. Um diagrama se abre durante a rolagem para mostrar as camadas da infraestrutura.',
+			tags: ['Nuxt 4', 'Vue.js', 'TypeScript', 'Tailwind'],
 			category: 'Produto & Web',
-			year: '2025',
+			year: '2026',
 			href: 'https://www.wagnercalazans.com/',
-			img: 'wagner.png',
+			img: 'cinema/projects/wagner-v2.webp',
 			featured: true,
 		},
 		{

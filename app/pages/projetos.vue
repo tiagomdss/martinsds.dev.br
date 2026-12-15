@@ -11,7 +11,6 @@ const { projects } = useProjects()
 const previews: Record<string, string> = {
 	'escola2025.png': 'escola',
 	'astronomy.png': 'rubin',
-	'wagner.png': 'wagner',
 	'eafexp2025.png': 'eafexp',
 	'convite100anos.png': 'convite',
 	'treinamento-ntl.webp': 'treinamento-ntl',

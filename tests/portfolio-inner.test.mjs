@@ -42,3 +42,14 @@ test('Treinamento NTL usa a captura enviada na home, no catálogo e nos detalhes
 	const bytes = readFileSync(`public/portfolio/cinema/projects/${image}`)
 	assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
 })
+
+test('Wagner Calazans usa a mesma captura do redesign na home e no catálogo', () => {
+	const image = 'cinema/projects/wagner-v2.webp'
+	const home = read('app/pages/index.vue')
+	const projects = read('app/composables/useProjects.ts')
+	assert.ok(home.includes(`src="/portfolio/${image}"`))
+	assert.ok(projects.includes(`img: '${image}'`))
+	assert.doesNotMatch(read('app/pages/projetos.vue'), /'wagner\.png'/)
+	const bytes = readFileSync(`public/portfolio/${image}`)
+	assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+})
