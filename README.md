@@ -21,7 +21,7 @@ Da infraestrutura à experiência de uso. Construindo sistemas para pessoas reai
 
 ## Sobre
 
-Este é meu espaço digital: um portfólio que conecta gestão de operações de TI, engenharia de software, interfaces modernas e criatividade. A proposta da nova página inicial é transformar a navegação em uma narrativa visual, sem esconder o conteúdo atrás dos efeitos.
+Este é meu espaço digital: um portfólio que conecta gestão de operações de TI, engenharia de software, interfaces modernas e criatividade. A proposta do portfólio cinematográfico é transformar a navegação em uma narrativa visual, sem esconder o conteúdo atrás dos efeitos.
 
 A carreira vem primeiro. No final, o cenário muda para **O Imagineiro**, meu projeto pessoal de histórias brasileiras de mistério, folclore e terror.
 
@@ -42,6 +42,12 @@ A carreira vem primeiro. No final, o cenário muda para **O Imagineiro**, meu pr
 
 </div>
 
+### Explore o portfólio completo
+
+- [Projetos](https://martinsds.dev.br/projetos): catálogo com filtros e links das aplicações públicas.
+- [Certificados](https://martinsds.dev.br/certificados): arquivo de 26 formações por plataforma.
+- [Sobre](https://martinsds.dev.br/sobre): retratos, atuação profissional e formação acadêmica.
+
 ## Projetos selecionados
 
 - **Escola do CBPF** — portal de inscrições, cursos e confirmação de participação.
@@ -52,28 +58,37 @@ A carreira vem primeiro. No final, o cenário muda para **O Imagineiro**, meu pr
 - **Wagner Calazans** — portfólio web profissional.
 - **Convite 75 anos do CBPF** — página comemorativa interativa.
 
+## Identidade de compartilhamento
+
+<img src="public/portfolio/cinema/social-card-v2.jpg" alt="Cartão de compartilhamento do portfólio, com Tiago Martins em retrato editorial" width="85%" />
+
+O cartão de 1200 × 630 pixels usa a fotografia aprovada e metadados Open Graph e Twitter estáticos; o favicon e o ícone de dispositivos Apple seguem a marca cinematográfica.
+
 ## Engenharia do projeto
 
-A aplicação mantém a base **Nuxt 4 + Vue 3 + TypeScript**. A nova homepage é renderizada pelo Nuxt; seus efeitos são progressivos, com CSS, `IntersectionObserver` e um único loop `requestAnimationFrame` acionado pela rolagem. A preferência `prefers-reduced-motion` desativa os movimentos de entrada e os efeitos contínuos.
+A aplicação mantém a base **Nuxt 4 + Vue 3 + TypeScript**. As quatro páginas são renderizadas pelo Nuxt e compartilham navegação, rodapé, paleta e tipografia. Os efeitos são progressivos, com CSS, `IntersectionObserver` e animações ligadas à rolagem na página inicial. A preferência `prefers-reduced-motion` desativa os movimentos de entrada e os efeitos contínuos.
 
-As fotos editoriais foram criadas com IA a partir de referências pessoais e otimizadas em WebP. Os enquadramentos para celular são próprios, não dependem de serviços externos de geração de imagens. Os demais conteúdos da aplicação permanecem nas rotas originais.
+As fotos editoriais foram criadas com IA a partir de referências pessoais e otimizadas em WebP. Os enquadramentos para celular são próprios, não dependem de serviços externos de geração de imagens. Os conteúdos permanecem nas rotas originais, com catálogo filtrável, arquivo de certificados e perfil editorial.
 
 ### Estrutura
 
 ```text
 app/
 ├── assets/
-│   ├── css/cinema.css          # Estilos da experiência, isolados na homepage
-│   └── global.css              # Tema das demais páginas
+│   ├── css/cinema.css          # Sistema visual cinematográfico
+│   ├── css/cinema-inner.css    # Extensão para páginas internas
+│   └── main.css                # Tema base
 ├── components/
-│   └── ContactSection.vue      # Formulário de contato existente
+│   ├── CinemaNavigation.vue   # Menu compartilhado
+│   ├── CinemaFooter.vue       # Rodapé compartilhado
+│   └── ContactSection.vue    # Formulário de contato existente
 ├── composables/useProjects.ts   # Catálogo de projetos
 ├── pages/
 │   ├── index.vue               # Experiência cinematográfica
 │   ├── projetos.vue            # Catálogo
 │   ├── sobre.vue               # Perfil profissional
 │   └── certificados.vue        # Certificados
-└── utils/mountCinemaMotion.js  # Rolagem, interações e descarte dos listeners
+└── utils/                      # Motion da home e das páginas internas
 public/portfolio/cinema/         # Retratos e miniaturas otimizados
 server/api/contact.post.ts       # Endpoint de contato
 tests/                          # Verificações da integração
@@ -96,7 +111,7 @@ Abra [http://localhost:3000](http://localhost:3000).
 
 ```bash
 pnpm lint                            # Qualidade de código
-node --test tests/portfolio-cinema.test.mjs
+node --test tests/portfolio*.test.mjs
 pnpm build                           # Build Nuxt de produção
 pnpm preview                         # Prévia da build
 ```
@@ -108,7 +123,7 @@ O formulário de contato utiliza o endpoint existente com Resend. Para experimen
 - Navegação por teclado, foco visível e fechamento de diálogos.
 - Layout responsivo, imagens locais e carregamento tardio de conteúdo abaixo da dobra.
 - Respeito à redução de movimento do sistema operacional.
-- Sem alteração da API de contato, das configurações de segurança ou da estrutura das páginas existentes.
+- Sem alteração da API de contato, das configurações de segurança ou das rotas existentes.
 
 ## Contato
 

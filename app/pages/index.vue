@@ -23,18 +23,7 @@ onUnmounted(() => dispose?.())
 <template>
 	<div ref="home" class="cinema-home">
 		<a class="skip" href="#projetos">Pular para o conteúdo</a>
-		<div class="reading-progress" aria-hidden="true">
-			<span />
-		</div>
-		<header id="nav" class="nav">
-			<a class="brand" href="#inicio" aria-label="Tiago Martins, início"><span class="mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M2 6h22v4h-9v20h-4V10H2zm17 7h4l5 8 5-8h4v17h-4V19l-5 8-5-8v11h-4z" fill="currentColor" /></svg></span><span>TIAGO<br>MARTINS</span></a>
-			<nav id="nav-links" aria-label="Navegação principal">
-				<a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#criativo">O Imagineiro</a><a class="nav-contact" href="#contato">Contato</a>
-			</nav>
-			<button class="menu-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Abrir menu">
-				<span /><span />
-			</button>
-		</header>
+		<CinemaNavigation />
 		<main>
 			<section id="inicio" class="hero-scene" aria-label="Apresentação">
 				<div class="hero-pin">
@@ -299,17 +288,7 @@ onUnmounted(() => dispose?.())
 					Retratos editoriais criados com IA a partir de referências pessoais.
 				</p>
 			</section>
-			<footer id="contato" class="contact section-pad">
-				<div class="row-label reveal">
-					<span>05 / CONTATO</span><span>TECNOLOGIA · CRIATIVIDADE · RIO DE JANEIRO</span>
-				</div><div class="contact-inner reveal">
-					<h2>Vamos<br><em>conversar.</em></h2><div><p>Sobre liderança técnica, operações de TI, produtos digitais ou uma boa história.</p><a class="pill primary" href="mailto:tiago.mds@live.com">Enviar e-mail</a><a class="text-link" href="https://www.linkedin.com/in/tiago-martins-041b48156/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-				</div><details class="contact-inline">
-					<summary>Enviar mensagem pelo formulário</summary><ContactSection section-id="formulario-contato" />
-				</details><div class="foot-bottom">
-					<a href="#inicio" class="brand">TM<span class="dot">.</span></a><span>© Tiago Martins {{ currentYear }}</span><a href="https://github.com/tiagomdss" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#inicio" class="back-top">Voltar ao topo</a>
-				</div>
-			</footer>
+			<CinemaFooter />
 		</main>
 		<dialog id="project-dialog" class="project-dialog">
 			<div class="dialog-top">
@@ -324,3 +303,5 @@ onUnmounted(() => dispose?.())
 </template>
 
 <style src="~/assets/css/cinema.css"></style>
+
+<style src="~/assets/css/cinema-inner.css"></style>
